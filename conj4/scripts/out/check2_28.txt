@@ -1,0 +1,42 @@
+file: out/cross2_28.txt  largest n: 30
+(V) optimum = candidate for (b), (c) n odd, (d) n even, all n <= 30: True
+(U) unique optimal crossing = canonical crossing (every other gate state has excess >= 1), for all 6 <= n <= 30: True
+    smallest excess of a non-canonical gate state: 1 for (n, objective) in [(6, 'b'), (7, 'b'), (8, 'b'), (9, 'b')] ; 2 for all other 6 <= n <= 30: True
+    exceptions for n <= 5 (objective, optimal crossings z with N(0,z), N(z,t') when available):
+      (3, 'c', [('22', None, None), ('12', None, None)])
+      (4, 'b', [('122', None, None), ('121', None, None)])
+      (5, 'b', [('1222', None, None), ('1212', None, None)])
+(L) leg lengths at the canonical crossing as in Lemmas 4.1, 4.2: True
+numbers of optimal solutions from Theorems 4.3, 5.1 for n <= 30 equal the corrected Conjecture 4: True
+... and equal the direct counts (Proposition 3.3 of ../proof.md) for n <= 25: True
+n : nu_a nu_b nu_c nu_d
+1 : 1 1 1 1
+2 : 1 1 1 1
+3 : 1 1 2 1
+4 : 1 3 1 1
+5 : 9 3 2 3
+6 : 9 2 3 9
+7 : 4 9 6 2
+8 : 81 6 9 6
+9 : 36 6 18 6
+10 : 36 18 6 18
+11 : 324 18 12 18
+12 : 324 12 18 54
+13 : 144 54 36 12
+14 : 2916 36 54 36
+15 : 1296 36 108 36
+16 : 1296 108 36 108
+17 : 11664 108 72 108
+18 : 11664 72 108 324
+19 : 5184 324 216 72
+20 : 104976 216 324 216
+21 : 46656 216 648 216
+22 : 46656 648 216 648
+23 : 419904 648 432 648
+24 : 419904 432 648 1944
+25 : 186624 1944 1296 432
+26 : 3779136 1296 1944 1296
+27 : 1679616 1296 3888 1296
+28 : 1679616 3888 1296 3888
+29 : 15116544 3888 2592 3888
+30 : 15116544 2592 3888 11664

@@ -1,0 +1,7 @@
+MUT tower (0, (), 2) (Fraction(1, 1), Fraction(-2, 1))
+S: residue 0: step from the closed forms of residue 5: 20 constants, identical to the closed forms: False
+    DIFF ('F', ((0, 1), (2, 1)), ((), 0), ((2, 0),)) (73/28)*2^k+(-2/3)*k+(-20/7) (73/28)*2^k+(-2/3)*k+(-13/7)
+    DIFF ('F', ((0, 1), (2, 1)), ((), 2), ()) (20/7)*2^k+(-2/3)*k+(-20/7) (20/7)*2^k+(-2/3)*k+(-13/7)
+    DIFF ('F', ((0, 1), (2, 2)), ((), 2), ((2, 0),)) (33/14)*2^k+(-2/3)*k+(-20/7) (33/14)*2^k+(-2/3)*k+(-13/7)
+    DIFF ('SI', ((0, 2), (2, 1)), ((), 1), ()) (2)*2^k+(0)*k+(-3) (2)*2^k+(0)*k+(-2)
+EXCEPTION TypeError argument should be a string or a Rational instance

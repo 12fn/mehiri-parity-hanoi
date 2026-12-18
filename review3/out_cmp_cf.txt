@@ -1,0 +1,10 @@
+level 1 differs from closed forms (keys equal: False )
+level 2 differs from closed forms (keys equal: False )
+level 3 differs from closed forms (keys equal: False )
+level 4 differs from closed forms (keys equal: False )
+level 5 differs from closed forms (keys equal: False )
+level 6 differs from closed forms (keys equal: False )
+level 7 differs from closed forms (keys equal: False )
+level 8 differs from closed forms (keys equal: False )
+level 9 differs from closed forms (keys equal: False )
+closed forms == gen.py at every level from 10 to 170 except []

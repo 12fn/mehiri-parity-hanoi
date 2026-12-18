@@ -1,0 +1,20 @@
+(c): U_(2k) - b_(2k-1) for k = 2..12: [2, 4, 7, 14, 27, 53, 105, 209, 416, 831, 1660]
+(c): U_(2k) >= b_(2k-1) + 2 for 2 <= k <= 200 (exact evaluation of (10.3)): True
+(c): symbolic: (99/100)(7/3) - 27/14 = 267/700 > 0 and (that) * 2^10 >= 2; U_(2k) >= (99/100)(7/3) 2^k re-checked for 10 <= k <= 200: True
+(d): b_(2k-2) + 2^(k-1) <= 2^(k+1) - 3 for 1 <= k <= 200: True
+n=3 (c): exact Dir=3 Det=4 lower bound for Det=3  OK
+n=4 (d): exact Dir=4 Det=7 lower bound for Det=6  OK
+n=5 (c): exact Dir=8 Det=12 lower bound for Det=9  OK
+n=6 (d): exact Dir=11 Det=18 lower bound for Det=14  OK
+n=7 (c): exact Dir=19 Det=26 lower bound for Det=22  OK
+n=8 (d): exact Dir=25 Det=41 lower bound for Det=30  OK
+n=9 (c): exact Dir=42 Det=57 lower bound for Det=48  OK
+n=10 (d): exact Dir=54 Det=87 lower bound for Det=62  OK
+n=11 (c): exact Dir=88 Det=118 lower bound for Det=101  OK
+n=12 (d): exact Dir=113 Det=180 lower bound for Det=126  OK
+n=13 (c): exact Dir=181 Det=241 lower bound for Det=207  OK
+n=14 (d): exact Dir=231 Det=367 lower bound for Det=254  OK
+n=15 (c): exact Dir=368 Det=487 lower bound for Det=420  OK
+n=16 (d): exact Dir=468 Det=741 lower bound for Det=510  OK
+n=17 (c): exact Dir=742 Det=980 lower bound for Det=846  OK
+FIRST-LEG CERTIFICATE: OK

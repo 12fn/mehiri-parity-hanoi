@@ -1,0 +1,15 @@
+m=1 pointwise profiles gen.py vs mystep.py: 0/5 differ; beta 1/1 obj 1/1
+m=2 pointwise profiles gen.py vs mystep.py: 0/6 differ; beta 2/2 obj 2/2
+m=3 pointwise profiles gen.py vs mystep.py: 0/10 differ; beta 4/4 obj 5/5
+m=4 pointwise profiles gen.py vs mystep.py: 0/12 differ; beta 7/7 obj 7/7
+m=5 pointwise profiles gen.py vs mystep.py: 0/20 differ; beta 11/11 obj 13/13
+m=6 pointwise profiles gen.py vs mystep.py: 0/24 differ; beta 17/17 obj 18/18
+m=7 pointwise profiles gen.py vs mystep.py: 0/40 differ; beta 26/26 obj 30/30
+m=8 pointwise profiles gen.py vs mystep.py: 0/48 differ; beta 38/38 obj 40/40
+m=9 pointwise profiles gen.py vs mystep.py: 0/80 differ; beta 56/56 obj 65/65
+m=10 pointwise profiles gen.py vs mystep.py: 0/96 differ; beta 81/81 obj 85/85
+m=11 pointwise profiles gen.py vs mystep.py: 0/160 differ; beta 117/117 obj 135/135
+m=12 pointwise profiles gen.py vs mystep.py: 0/192 differ; beta 167/167 obj 176/176
+m=13 pointwise profiles gen.py vs mystep.py: 0/320 differ; beta 240/240 obj 276/276
+m=14 pointwise profiles gen.py vs mystep.py: 0/384 differ; beta 340/340 obj 358/358
+their symbolic run: output anchor heights == #free-class discs <= m-3, family() consistent, two_mu correct: True

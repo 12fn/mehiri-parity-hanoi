@@ -1,0 +1,7 @@
+my S, residue 0 (m = 36, K0 = 13): 19 constants, equal to closed forms: True
+my S, residue 1 (m = 31, K0 = 13): 26 constants, equal to closed forms: True
+my S, residue 2 (m = 32, K0 = 13): 19 constants, equal to closed forms: True
+my S, residue 3 (m = 33, K0 = 13): 26 constants, equal to closed forms: True
+my S, residue 4 (m = 34, K0 = 13): 19 constants, equal to closed forms: True
+my S, residue 5 (m = 35, K0 = 13): 26 constants, equal to closed forms: True
+certified comparisons: 623630  ALL: True

@@ -1,0 +1,13 @@
+m=1: [equal, gen<written, gen>written]  F [2, 0, 0]  SI [2, 0, 0]  SII [1, 0, 0] (gen<written allowed for SII)  beta gen=1 written=1  ok
+m=2: [equal, gen<written, gen>written]  F [2, 0, 0]  SI [2, 0, 0]  SII [2, 0, 0] (gen<written allowed for SII)  beta gen=2 written=2  ok
+m=3: [equal, gen<written, gen>written]  F [4, 0, 0]  SI [4, 0, 0]  SII [2, 0, 0] (gen<written allowed for SII)  beta gen=4 written=4  ok
+m=4: [equal, gen<written, gen>written]  F [4, 0, 0]  SI [4, 0, 0]  SII [4, 0, 0] (gen<written allowed for SII)  beta gen=7 written=7  ok
+m=5: [equal, gen<written, gen>written]  F [8, 0, 0]  SI [8, 0, 0]  SII [4, 0, 0] (gen<written allowed for SII)  beta gen=11 written=11  ok
+m=6: [equal, gen<written, gen>written]  F [8, 0, 0]  SI [8, 0, 0]  SII [8, 0, 0] (gen<written allowed for SII)  beta gen=17 written=17  ok
+m=7: [equal, gen<written, gen>written]  F [16, 0, 0]  SI [16, 0, 0]  SII [8, 0, 0] (gen<written allowed for SII)  beta gen=26 written=26  ok
+m=8: [equal, gen<written, gen>written]  F [16, 0, 0]  SI [16, 0, 0]  SII [16, 0, 0] (gen<written allowed for SII)  beta gen=38 written=38  ok
+m=9: [equal, gen<written, gen>written]  F [32, 0, 0]  SI [32, 0, 0]  SII [16, 0, 0] (gen<written allowed for SII)  beta gen=56 written=56  ok
+m=10: [equal, gen<written, gen>written]  F [32, 0, 0]  SI [32, 0, 0]  SII [32, 0, 0] (gen<written allowed for SII)  beta gen=81 written=81  ok
+m=11: [equal, gen<written, gen>written]  F [64, 0, 0]  SI [64, 0, 0]  SII [32, 0, 0] (gen<written allowed for SII)  beta gen=117 written=117  ok
+m=12: [equal, gen<written, gen>written]  F [64, 0, 0]  SI [64, 0, 0]  SII [64, 0, 0] (gen<written allowed for SII)  beta gen=167 written=167  ok
+gm1 levels with a deviation from the written step: 0

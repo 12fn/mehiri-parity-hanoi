@@ -1,0 +1,2 @@
+m=17 ABCD(BFS)==abcd; beta=979 B=979 obj=1125 true=1125 | F:512 states, tight 16; SI:512 states, tight 29; SII:256 states, tight 16
+NO VIOLATION up to 17

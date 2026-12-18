@@ -1,0 +1,2 @@
+1. generator with BFS three-peg costs equals generator with recursive costs for m <= 11: True
+2. mutations (residue, constant, step into residue passes, step out of residue passes): [(2, 'beta', False, False), (3, 'F', False, True), (4, 'SII', False, False)]  -- expected: every 'into' entry False (an 'out of' entry may be True if the mutated anchor is not binding at the next level)

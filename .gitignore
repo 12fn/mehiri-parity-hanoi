@@ -1,0 +1,36 @@
+# Lean build outputs
+.lake/
+olean/
+build/
+*.olean
+*.ilean
+*.olean.tmp
+*.c.o
+# compiled programs
+*.o
+
+*.bin
+a.out
+boundary
+cross
+cross2
+dist
+minmv
+rdist
+rdist2
+rdist3
+rdist4
+pc4
+conj1
+ref_bfs
+# Python
+__pycache__/
+*.pyc
+*.pkl
+# LaTeX
+paper/*.aux
+paper/*.log
+paper/*.toc
+*.synctex.gz
+# OS
+.DS_Store

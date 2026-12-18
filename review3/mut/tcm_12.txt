@@ -1,0 +1,3 @@
+MUT tower (1, (), 2) (Fraction(1, 1), Fraction(-2, 1))
+S: residue 0: step from the closed forms of residue 5: 20 constants, identical to the closed forms: False
+EXCEPTION TypeError argument should be a string or a Rational instance

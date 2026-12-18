@@ -1,0 +1,8 @@
+level 4: 225 pairs of boundary states: gen.Ctx expansion == brute-force LB_3 on all but 0
+level 5: 529 pairs of boundary states: gen.Ctx expansion == brute-force LB_3 on all but 0
+level 6: 961 pairs of boundary states: gen.Ctx expansion == brute-force LB_3 on all but 0
+level 7: 2209 pairs of boundary states: gen.Ctx expansion == brute-force LB_3 on all but 0
+level 8: 3969 pairs of boundary states: gen.Ctx expansion == brute-force LB_3 on all but 0
+level 9: 9025 pairs of boundary states: gen.Ctx expansion == brute-force LB_3 on all but 0
+level 10: 16129 pairs of boundary states: gen.Ctx expansion == brute-force LB_3 on all but 0
+level 11: 36481 pairs of boundary states: gen.Ctx expansion == brute-force LB_3 on all but 0

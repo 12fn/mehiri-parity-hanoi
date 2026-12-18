@@ -1,0 +1,2 @@
+m=12: [equal, gen<written, gen>written]  F [64, 0, 0]  SI [64, 0, 0]  SII [64, 0, 0] (gen<written allowed for SII)  beta gen=167 written=167  ok
+g levels with a deviation from the written step: 0

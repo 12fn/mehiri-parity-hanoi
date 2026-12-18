@@ -1,0 +1,16 @@
+m=1 viol=0 eq(F,SI,SII)=[2, 2, 1]/[2, 2, 1]  beta=1 B=1 b=1  obj=1 exact=1 cand=1
+m=2 viol=0 eq(F,SI,SII)=[2, 2, 2]/[2, 2, 2]  beta=2 B=2 b=2  obj=2 exact=2 cand=2
+m=3 viol=0 eq(F,SI,SII)=[4, 4, 2]/[4, 4, 2]  beta=4 B=4 b=4  obj=5 exact=5 cand=5
+m=4 viol=0 eq(F,SI,SII)=[4, 4, 4]/[4, 4, 4]  beta=7 B=7 b=7  obj=7 exact=7 cand=7
+m=5 viol=0 eq(F,SI,SII)=[8, 8, 4]/[8, 8, 4]  beta=11 B=11 b=11  obj=13 exact=13 cand=13
+m=6 viol=0 eq(F,SI,SII)=[7, 8, 7]/[8, 8, 8]  beta=17 B=17 b=17  obj=18 exact=18 cand=18
+m=7 viol=0 eq(F,SI,SII)=[11, 14, 6]/[16, 16, 8]  beta=26 B=26 b=26  obj=30 exact=30 cand=30
+m=8 viol=0 eq(F,SI,SII)=[9, 12, 6]/[16, 16, 16]  beta=38 B=38 b=38  obj=40 exact=40 cand=40
+m=9 viol=0 eq(F,SI,SII)=[8, 15, 8]/[32, 32, 16]  beta=56 B=56 b=56  obj=65 exact=65 cand=65
+m=10 viol=0 eq(F,SI,SII)=[10, 16, 10]/[32, 32, 32]  beta=81 B=81 b=81  obj=85 exact=85 cand=85
+m=11 viol=0 eq(F,SI,SII)=[12, 20, 10]/[64, 64, 32]  beta=117 B=117 b=117  obj=135 exact=135 cand=135
+m=12 viol=0 eq(F,SI,SII)=[12, 19, 10]/[64, 64, 64]  beta=167 B=167 b=167  obj=176 exact=176 cand=176
+m=13 viol=0 eq(F,SI,SII)=[12, 21, 12]/[128, 128, 64]  beta=240 B=240 b=240  obj=276 exact=276 cand=276
+m=14 viol=0 eq(F,SI,SII)=[14, 23, 14]/[128, 128, 128]  beta=340 B=340 b=340  obj=358 exact=358 cand=358
+m=15 viol=0 eq(F,SI,SII)=[16, 27, 14]/[256, 256, 128]  beta=486 B=486 b=486  obj=559 exact=559 cand=559
+BFS validation OK up to m=15

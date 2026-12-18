@@ -1,0 +1,10 @@
+MUT tower (0, (0,), 0) (Fraction(63, 64), Fraction(1, 1))
+S: residue 0: step from the closed forms of residue 5: 19 constants, identical to the closed forms: True
+S: residue 1: step from the closed forms of residue 0: 26 constants, identical to the closed forms: True
+S: residue 2: step from the closed forms of residue 1: 19 constants, identical to the closed forms: True
+S: residue 3: step from the closed forms of residue 2: 26 constants, identical to the closed forms: True
+S: residue 4: step from the closed forms of residue 3: 19 constants, identical to the closed forms: True
+S: residue 5: step from the closed forms of residue 4: 26 constants, identical to the closed forms: True
+S': same result with the representatives m = 90..95: True
+X: 58 evaluations of symbolic three-peg costs compared with h3walk: 0 mismatches
+EXCEPTION Incomparable (1/128)*2^k+(0)*k+(-2)

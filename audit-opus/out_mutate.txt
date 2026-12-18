@@ -1,0 +1,12 @@
+F1 Dir at sep +1                 caught=True  VIOLATION 1 0 (2,) 2 1
+F2 Det C0 +1                     caught=False  BFS validation OK up to m=12
+F3 Dir C0 +1                     caught=True  VIOLATION 1 0 (1,) 2 1
+F4 Det C0 +1                     caught=False  BFS validation OK up to m=12
+SI q=2 Dir +1                    caught=True  VIOLATION 1 1 (2,) 2 1
+SI q=2 Det +1                    caught=False  BFS validation OK up to m=12
+SI q=1 +1                        caught=True  VIOLATION 1 1 (1,) 1 0
+SII Dir +1                       caught=True  VIOLATION SII 1 (2,) 2 1
+SII Det +1                       caught=False  BFS validation OK up to m=12
+beta Dir +1                      caught=True  AssertionError
+tokens: drop event of w          caught=True  VIOLATION 5 0 (2, 2, 2, 2, 1) 12 10
+no extension mixing (wrong t)    caught=True  VIOLATION SII 4 (1, 2, 2, 2) 7 6

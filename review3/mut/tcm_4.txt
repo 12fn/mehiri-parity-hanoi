@@ -1,0 +1,5 @@
+MUT tower (0, (0, 2), 2) (Fraction(1, 1), Fraction(0, 1))
+S: residue 0: step from the closed forms of residue 5: 19 constants, identical to the closed forms: False
+    DIFF ('SI', ((0, 2), (2, 2)), ((), 0), ((2, 0),)) (9/4)*2^k+(0)*k+(0) (9/4)*2^k+(0)*k+(1)
+S: residue 1: step from the closed forms of residue 0: 25 constants, identical to the closed forms: False
+EXCEPTION TypeError argument should be a string or a Rational instance

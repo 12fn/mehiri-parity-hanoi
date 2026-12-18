@@ -1,0 +1,223 @@
+# n : objective direct detour [count]   (optimum = min(direct,detour); Conjecture 1 for this n and objective <=> direct < detour)
+n=1 a direct=1 detour=2 count=1
+n=1 b direct=1 detour=2 count=1
+n=1 c direct=1 detour=2 count=1
+n=1 d direct=1 detour=2 count=1
+n=2 a direct=3 detour=4 count=1
+n=2 b direct=2 detour=3 count=1
+  cross n=2 b z=2 d1=1 d2=1 excess=1 N1=1 N2=1
+  cross n=2 b z=1 d1=1 d2=0 excess=0 N1=1 N2=1
+  profile n=2 b free=1 minexcess_by_highest_differing_free_disc: 1  optimal_crossings=1 zstar_excess=0
+n=2 c direct=2 detour=3 count=1
+n=2 d direct=2 detour=4 count=1
+  cross n=2 d z=2 d1=1 d2=0 excess=0 N1=1 N2=1
+  cross n=2 d z=1 d1=1 d2=1 excess=1 N1=1 N2=1
+  profile n=2 d free=1 minexcess_by_highest_differing_free_disc: 1  optimal_crossings=1 zstar_excess=0
+n=3 a direct=5 detour=7 count=1
+n=3 b direct=4 detour=6 count=1
+  cross n=3 b z=22 d1=3 d2=2 excess=2 N1=1 N2=1
+  cross n=3 b z=12 d1=2 d2=1 excess=0 N1=1 N2=1
+  profile n=3 b free=1 minexcess_by_highest_differing_free_disc: 2  optimal_crossings=1 zstar_excess=0
+n=3 c direct=5 detour=7 count=2
+  cross n=3 c z=22 d1=3 d2=1 excess=0 N1=1 N2=1
+  cross n=3 c z=12 d1=2 d2=2 excess=0 N1=1 N2=1
+  profile n=3 c free=1 minexcess_by_highest_differing_free_disc: 0  optimal_crossings=2 zstar_excess=0
+n=3 d direct=4 detour=6 count=1
+n=4 a direct=9 detour=13 count=1
+n=4 b direct=7 detour=8 count=3
+  cross n=4 b z=221 d1=4 d2=4 excess=2 N1=1 N2=2
+  cross n=4 b z=122 d1=4 d2=2 excess=0 N1=1 N2=1
+  cross n=4 b z=121 d1=5 d2=1 excess=0 N1=2 N2=1
+  profile n=4 b free=2 minexcess_by_highest_differing_free_disc: 0 2  optimal_crossings=2 zstar_excess=0
+n=4 c direct=6 detour=9 count=1
+n=4 d direct=7 detour=11 count=1
+  cross n=4 d z=222 d1=5 d2=3 excess=2 N1=1 N2=2
+  cross n=4 d z=221 d1=4 d2=2 excess=0 N1=1 N2=1
+  cross n=4 d z=122 d1=4 d2=4 excess=2 N1=1 N2=1
+  profile n=4 d free=2 minexcess_by_highest_differing_free_disc: 2 2  optimal_crossings=1 zstar_excess=0
+n=5 a direct=15 detour=19 count=9
+n=5 b direct=11 detour=15 count=3
+  cross n=5 b z=1222 d1=6 d2=4 excess=0 N1=2 N2=1
+  cross n=5 b z=1212 d1=7 d2=3 excess=0 N1=1 N2=1
+  profile n=5 b free=2 minexcess_by_highest_differing_free_disc: 0 4  optimal_crossings=2 zstar_excess=0
+n=5 c direct=13 detour=18 count=2
+  cross n=5 c z=2222 d1=9 d2=5 excess=2 N1=1 N2=2
+  cross n=5 c z=2212 d1=8 d2=4 excess=0 N1=1 N2=2
+  cross n=5 c z=1222 d1=6 d2=7 excess=1 N1=2 N2=4
+  cross n=5 c z=1212 d1=7 d2=6 excess=1 N1=1 N2=3
+  profile n=5 c free=2 minexcess_by_highest_differing_free_disc: 2 1  optimal_crossings=1 zstar_excess=0
+n=5 d direct=11 detour=15 count=3
+n=6 a direct=23 detour=30 count=9
+n=6 b direct=17 detour=19 count=2
+  cross n=6 b z=12222 d1=10 d2=7 excess=1 N1=1 N2=3
+  cross n=6 b z=12221 d1=11 d2=6 excess=1 N1=2 N2=2
+  cross n=6 b z=12122 d1=13 d2=4 excess=1 N1=1 N2=1
+  cross n=6 b z=12121 d1=13 d2=3 excess=0 N1=2 N2=1
+  profile n=6 b free=3 minexcess_by_highest_differing_free_disc: 1 1 5  optimal_crossings=1 zstar_excess=0
+n=6 c direct=15 detour=21 count=3
+n=6 d direct=18 detour=26 count=9
+  cross n=6 d z=22122 d1=12 d2=7 excess=2 N1=3 N2=4
+  cross n=6 d z=22121 d1=11 d2=6 excess=0 N1=3 N2=3
+  profile n=6 d free=3 minexcess_by_highest_differing_free_disc: 2 4 4  optimal_crossings=1 zstar_excess=0
+n=7 a direct=35 detour=45 count=4
+n=7 b direct=26 detour=33 count=9
+  cross n=7 b z=122222 d1=16 d2=11 excess=2 N1=15 N2=3
+  cross n=7 b z=122212 d1=16 d2=10 excess=1 N1=6 N2=3
+  cross n=7 b z=121222 d1=19 d2=8 excess=2 N1=12 N2=1
+  cross n=7 b z=121212 d1=18 d2=7 excess=0 N1=9 N2=1
+  profile n=7 b free=3 minexcess_by_highest_differing_free_disc: 2 1 8  optimal_crossings=1 zstar_excess=0
+n=7 c direct=30 detour=40 count=6
+  cross n=7 c z=221222 d1=20 d2=11 excess=2 N1=3 N2=4
+  cross n=7 c z=221212 d1=19 d2=10 excess=0 N1=3 N2=2
+  profile n=7 c free=3 minexcess_by_highest_differing_free_disc: 2 5 3  optimal_crossings=1 zstar_excess=0
+n=7 d direct=25 detour=34 count=2
+n=8 a direct=53 detour=67 count=81
+n=8 b direct=38 detour=42 count=6
+  cross n=8 b z=1212122 d1=30 d2=8 excess=1 N1=9 N2=1
+  cross n=8 b z=1212121 d1=30 d2=7 excess=0 N1=6 N2=1
+  profile n=8 b free=4 minexcess_by_highest_differing_free_disc: 1 3 3 10  optimal_crossings=1 zstar_excess=0
+n=8 c direct=34 detour=46 count=9
+n=8 d direct=40 detour=57 count=6
+  cross n=8 d z=2212122 d1=26 d2=15 excess=2 N1=2 N2=3
+  cross n=8 d z=2212121 d1=25 d2=14 excess=0 N1=2 N2=3
+  profile n=8 d free=4 minexcess_by_highest_differing_free_disc: 2 4 8 9  optimal_crossings=1 zstar_excess=0
+n=9 a direct=77 detour=97 count=36
+n=9 b direct=56 detour=70 count=6
+  cross n=9 b z=12121222 d1=40 d2=16 excess=1 N1=12 N2=1
+  cross n=9 b z=12121212 d1=40 d2=15 excess=0 N1=6 N2=1
+  profile n=9 b free=4 minexcess_by_highest_differing_free_disc: 1 5 3 17  optimal_crossings=1 zstar_excess=0
+n=9 c direct=65 detour=85 count=18
+  cross n=9 c z=22121222 d1=43 d2=23 excess=2 N1=9 N2=2
+  cross n=9 c z=22121212 d1=42 d2=22 excess=0 N1=9 N2=2
+  profile n=9 c free=4 minexcess_by_highest_differing_free_disc: 2 5 12 6  optimal_crossings=1 zstar_excess=0
+n=9 d direct=54 detour=72 count=6
+n=10 a direct=113 detour=141 count=36
+n=10 b direct=81 detour=88 count=18
+  cross n=10 b z=121212122 d1=66 d2=16 excess=2 N1=18 N2=1
+  cross n=10 b z=121212121 d1=65 d2=15 excess=0 N1=18 N2=1
+  profile n=10 b free=5 minexcess_by_highest_differing_free_disc: 2 4 7 7 20  optimal_crossings=1 zstar_excess=0
+n=10 c direct=72 detour=97 count=6
+n=10 d direct=85 detour=119 count=18
+  cross n=10 d z=221212122 d1=55 d2=31 excess=2 N1=6 N2=3
+  cross n=10 d z=221212121 d1=54 d2=30 excess=0 N1=6 N2=3
+  profile n=10 d free=5 minexcess_by_highest_differing_free_disc: 2 6 10 16 19  optimal_crossings=1 zstar_excess=0
+n=11 a direct=163 detour=203 count=324
+n=11 b direct=117 detour=145 count=18
+  cross n=11 b z=1212121222 d1=86 d2=32 excess=2 N1=18 N2=1
+  cross n=11 b z=1212121212 d1=85 d2=31 excess=0 N1=18 N2=1
+  profile n=11 b free=5 minexcess_by_highest_differing_free_disc: 2 4 11 7 34  optimal_crossings=1 zstar_excess=0
+n=11 c direct=135 detour=176 count=12
+  cross n=11 c z=2212121222 d1=89 d2=47 excess=2 N1=6 N2=2
+  cross n=11 c z=2212121212 d1=88 d2=46 excess=0 N1=6 N2=2
+  profile n=11 c free=5 minexcess_by_highest_differing_free_disc: 2 6 11 24 13  optimal_crossings=1 zstar_excess=0
+n=11 d direct=113 detour=149 count=18
+n=12 a direct=235 detour=291 count=324
+n=12 b direct=167 detour=181 count=12
+  cross n=12 b z=12121212122 d1=136 d2=32 excess=2 N1=12 N2=1
+  cross n=12 b z=12121212121 d1=135 d2=31 excess=0 N1=12 N2=1
+  profile n=12 b free=6 minexcess_by_highest_differing_free_disc: 2 6 10 15 15 41  optimal_crossings=1 zstar_excess=0
+n=12 c direct=149 detour=199 count=18
+n=12 d direct=176 detour=244 count=54
+  cross n=12 d z=22121212122 d1=114 d2=63 excess=2 N1=18 N2=3
+  cross n=12 d z=22121212121 d1=113 d2=62 excess=0 N1=18 N2=3
+  profile n=12 d free=6 minexcess_by_highest_differing_free_disc: 2 6 14 22 32 38  optimal_crossings=1 zstar_excess=0
+n=13 a direct=335 detour=417 count=144
+n=13 b direct=240 detour=295 count=54
+  cross n=13 b z=121212121222 d1=177 d2=64 excess=2 N1=54 N2=1
+  cross n=13 b z=121212121212 d1=176 d2=63 excess=0 N1=54 N2=1
+  profile n=13 b free=6 minexcess_by_highest_differing_free_disc: 2 6 10 23 15 68  optimal_crossings=1 zstar_excess=0
+n=13 c direct=276 detour=358 count=36
+  cross n=13 c z=221212121222 d1=182 d2=95 excess=2 N1=18 N2=2
+  cross n=13 c z=221212121212 d1=181 d2=94 excess=0 N1=18 N2=2
+  profile n=13 c free=6 minexcess_by_highest_differing_free_disc: 2 6 14 23 48 27  optimal_crossings=1 zstar_excess=0
+n=13 d direct=231 detour=304 count=12
+n=14 a direct=481 detour=591 count=2916
+n=14 b direct=340 detour=368 count=36
+  cross n=14 b z=1212121212122 d1=277 d2=64 excess=2 N1=36 N2=1
+  cross n=14 b z=1212121212121 d1=276 d2=63 excess=0 N1=36 N2=1
+  profile n=14 b free=7 minexcess_by_highest_differing_free_disc: 2 6 14 22 31 31 82  optimal_crossings=1 zstar_excess=0
+n=14 c direct=304 detour=404 count=54
+n=14 d direct=358 detour=495 count=36
+  cross n=14 d z=2212121212122 d1=232 d2=127 excess=2 N1=12 N2=3
+  cross n=14 d z=2212121212121 d1=231 d2=126 excess=0 N1=12 N2=3
+  profile n=14 d free=7 minexcess_by_highest_differing_free_disc: 2 6 14 30 46 64 77  optimal_crossings=1 zstar_excess=0
+n=15 a direct=681 detour=845 count=1296
+n=15 b direct=486 detour=596 count=36
+  cross n=15 b z=12121212121222 d1=359 d2=128 excess=2 N1=36 N2=1
+  cross n=15 b z=12121212121212 d1=358 d2=127 excess=0 N1=36 N2=1
+  profile n=15 b free=7 minexcess_by_highest_differing_free_disc: 2 6 14 22 47 31 137  optimal_crossings=1 zstar_excess=0
+n=15 c direct=559 detour=723 count=108
+  cross n=15 c z=22121212121222 d1=369 d2=191 excess=2 N1=54 N2=2
+  cross n=15 c z=22121212121212 d1=368 d2=190 excess=0 N1=54 N2=2
+  profile n=15 c free=7 minexcess_by_highest_differing_free_disc: 2 6 14 30 47 96 54  optimal_crossings=1 zstar_excess=0
+n=15 d direct=468 detour=614 count=36
+n=16 a direct=973 detour=1193 count=1296
+n=16 b direct=687 detour=742 count=108
+  cross n=16 b z=121212121212122 d1=560 d2=128 excess=2 N1=108 N2=1
+  cross n=16 b z=121212121212121 d1=559 d2=127 excess=0 N1=108 N2=1
+  profile n=16 b free=8 minexcess_by_highest_differing_free_disc: 2 6 14 30 46 63 63 164  optimal_crossings=1 zstar_excess=0
+n=16 c direct=614 detour=815 count=36
+n=16 d direct=723 detour=997 count=108
+  cross n=16 d z=221212121212122 d1=469 d2=255 excess=2 N1=36 N2=3
+  cross n=16 d z=221212121212121 d1=468 d2=254 excess=0 N1=36 N2=3
+  profile n=16 d free=8 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 94 128 155  optimal_crossings=1 zstar_excess=0
+n=17 a direct=1375 detour=1703 count=11664
+n=17 b direct=979 detour=1199 count=108
+  cross n=17 b z=1212121212121222 d1=724 d2=256 excess=2 N1=108 N2=1
+  cross n=17 b z=1212121212121212 d1=723 d2=255 excess=0 N1=108 N2=1
+  profile n=17 b free=8 minexcess_by_highest_differing_free_disc: 2 6 14 30 46 95 63 274  optimal_crossings=1 zstar_excess=0
+n=17 c direct=1125 detour=1454 count=72
+  cross n=17 c z=2212121212121222 d1=743 d2=383 excess=2 N1=36 N2=2
+  cross n=17 c z=2212121212121212 d1=742 d2=382 excess=0 N1=36 N2=2
+  profile n=17 c free=8 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 95 192 109  optimal_crossings=1 zstar_excess=0
+n=17 d direct=943 detour=1235 count=108
+n=18 a direct=1959 detour=2399 count=11664
+n=18 b direct=1381 detour=1491 count=72
+  cross n=18 b z=12121212121212122 d1=1126 d2=256 excess=2 N1=72 N2=1
+  cross n=18 b z=12121212121212121 d1=1125 d2=255 excess=0 N1=72 N2=1
+  profile n=18 b free=9 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 94 127 127 329  optimal_crossings=1 zstar_excess=0
+n=18 c direct=1235 detour=1637 count=108
+n=18 d direct=1454 detour=2002 count=324
+  cross n=18 d z=22121212121212122 d1=944 d2=511 excess=2 N1=108 N2=3
+  cross n=18 d z=22121212121212121 d1=943 d2=510 excess=0 N1=108 N2=3
+  profile n=18 d free=9 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 126 190 256 310  optimal_crossings=1 zstar_excess=0
+n=19 a direct=2763 detour=3421 count=5184
+n=19 b direct=1966 detour=2405 count=324
+  cross n=19 b z=121212121212121222 d1=1455 d2=512 excess=2 N1=324 N2=1
+  cross n=19 b z=121212121212121212 d1=1454 d2=511 excess=0 N1=324 N2=1
+  profile n=19 b free=9 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 94 191 127 548  optimal_crossings=1 zstar_excess=0
+n=19 c direct=2258 detour=2916 count=216
+  cross n=19 c z=221212121212121222 d1=1492 d2=767 excess=2 N1=108 N2=2
+  cross n=19 c z=221212121212121212 d1=1491 d2=766 excess=0 N1=108 N2=2
+  profile n=19 c free=9 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 126 191 384 219  optimal_crossings=1 zstar_excess=0
+n=19 d direct=1893 detour=2478 count=72
+n=20 a direct=3933 detour=4811 count=104976
+n=20 b direct=2770 detour=2990 count=216
+  cross n=20 b z=1212121212121212122 d1=2259 d2=512 excess=2 N1=216 N2=1
+  cross n=20 b z=1212121212121212121 d1=2258 d2=511 excess=0 N1=216 N2=1
+  profile n=20 b free=10 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 126 190 255 255 658  optimal_crossings=1 zstar_excess=0
+n=20 c direct=2478 detour=3282 count=324
+n=20 d direct=2916 detour=4013 count=216
+  cross n=20 d z=2212121212121212122 d1=1894 d2=1023 excess=2 N1=72 N2=3
+  cross n=20 d z=2212121212121212121 d1=1893 d2=1022 excess=0 N1=72 N2=3
+  profile n=20 d free=10 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 126 254 382 512 621  optimal_crossings=1 zstar_excess=0
+n=21 a direct=5541 detour=6857 count=46656
+n=21 b direct=3940 detour=4818 count=216
+  cross n=21 b z=12121212121212121222 d1=2917 d2=1024 excess=2 N1=216 N2=1
+  cross n=21 b z=12121212121212121212 d1=2916 d2=1023 excess=0 N1=216 N2=1
+  profile n=21 b free=10 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 126 190 383 255 1097  optimal_crossings=1 zstar_excess=0
+n=21 c direct=4525 detour=5841 count=648
+  cross n=21 c z=22121212121212121222 d1=2991 d2=1535 excess=2 N1=324 N2=2
+  cross n=21 c z=22121212121212121212 d1=2990 d2=1534 excess=0 N1=324 N2=2
+  profile n=21 c free=10 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 126 254 383 768 438  optimal_crossings=1 zstar_excess=0
+n=21 d direct=3794 detour=4964 count=216
+n=22 a direct=7881 detour=9637 count=46656
+n=22 b direct=5549 detour=5988 count=648
+  cross n=22 b z=121212121212121212122 d1=4526 d2=1024 excess=2 N1=648 N2=1
+  cross n=22 b z=121212121212121212121 d1=4525 d2=1023 excess=0 N1=648 N2=1
+  profile n=22 b free=11 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 126 254 382 511 511 1316  optimal_crossings=1 zstar_excess=0
+n=22 c direct=4964 detour=6573 count=216
+n=22 d direct=5841 detour=8035 count=648
+  cross n=22 d z=221212121212121212122 d1=3795 d2=2047 excess=2 N1=216 N2=3
+  cross n=22 d z=221212121212121212121 d1=3794 d2=2046 excess=0 N1=216 N2=3
+  profile n=22 d free=11 minexcess_by_highest_differing_free_disc: 2 6 14 30 62 126 254 510 766 1024 1243  optimal_crossings=1 zstar_excess=0

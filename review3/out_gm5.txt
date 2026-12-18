@@ -1,0 +1,2 @@
+gm5:     assert beta <= Bm and obj <= Om, (m, beta, Bm, obj, Om)
+gm5: AssertionError: (1, 2, 1, 1, 1)

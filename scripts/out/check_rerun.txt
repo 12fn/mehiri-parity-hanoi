@@ -1,0 +1,8 @@
+largest n in file: 29
+Conjecture 2 (optimum = candidate) for all n <= 29: True
+Conjecture 1 (direct < detour, i.e. disc n moves exactly once in every optimal solution) for all n <= 29: True
+Conjecture 4 (number of optimal solutions) for all n <= 25: False
+   count mismatch n=1 objective c: computed 1, conjectured 2
+   count mismatch n=2 objective d: computed 1, conjectured 3
+   count mismatch n=4 objective d: computed 1, conjectured 3
+cmp_exit=0

@@ -1,0 +1,1 @@
+EXCEPTION AssertionError tower too small for the table

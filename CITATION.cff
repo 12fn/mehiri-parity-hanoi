@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Mehiri's paper for the problem and the conjectures."
+title: "Optimal solutions of the parity-constrained four-peg Tower of Hanoi: Mehiri's Conjectures 1-4"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+date-released: 2026-12-18
+year: 2026
+url: "https://github.com/12fn/mehiri-parity-hanoi"
+repository-code: "https://github.com/12fn/mehiri-parity-hanoi"
+license: Apache-2.0
+keywords:
+  - Tower of Hanoi
+  - parity constraints
+  - shortest paths
+  - computer-assisted proof
+  - Lean 4
+references:
+  - type: article
+    authors:
+      - family-names: Mehiri
+        given-names: E.-M.
+    title: "The parity-constrained four-peg Tower of Hanoi problem and its state graph"
+    journal: "Theoretical Computer Science"
+    volume: 1088
+    year: 2026
+    doi: 10.1016/j.tcs.2026.116283

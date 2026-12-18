@@ -1,0 +1,4 @@
+MUT ('F', ((0, 1), (2, 2)), ((), 2), ((2, 0),)) -> ('F', ((0, 1), (2, 2)), ((), 2), ())
+S: residue 0: step from the closed forms of residue 5: 19 constants, identical to the closed forms: True
+S: residue 1: step from the closed forms of residue 0: 26 constants, identical to the closed forms: False
+EXCEPTION TypeError argument should be a string or a Rational instance

@@ -1,0 +1,53 @@
+10.1: F-facts, listed d3 values, F4 and the ten pair bounds of Prop 10.2 hold by own 3-peg BFS, f<=9
+BFS data for n = 1 .. 16
+  m= 1 |T_m|=   2 min slack d-Psi=0 max=0 #equal=2  B_m=1 beta_m=1 b_m=1
+  m= 2 |T_m|=   2 min slack d-Psi=0 max=0 #equal=2  B_m=2 beta_m=2 b_m=2
+  m= 3 |T_m|=   4 min slack d-Psi=0 max=0 #equal=4  B_m=4 beta_m=4 b_m=4
+  m= 4 |T_m|=   4 min slack d-Psi=0 max=0 #equal=4  B_m=7 beta_m=7 b_m=7
+  m= 5 |T_m|=   8 min slack d-Psi=0 max=1 #equal=7  B_m=11 beta_m=11 b_m=11
+  m= 6 |T_m|=   8 min slack d-Psi=0 max=1 #equal=4  B_m=17 beta_m=17 b_m=17
+  m= 7 |T_m|=  16 min slack d-Psi=0 max=4 #equal=7  B_m=26 beta_m=26 b_m=26
+  m= 8 |T_m|=  16 min slack d-Psi=0 max=5 #equal=5  B_m=38 beta_m=38 b_m=38
+  m= 9 |T_m|=  32 min slack d-Psi=0 max=10 #equal=5  B_m=56 beta_m=56 b_m=56
+  m=10 |T_m|=  32 min slack d-Psi=0 max=12 #equal=2  B_m=81 beta_m=80 b_m=81
+  m=11 |T_m|=  64 min slack d-Psi=1 max=23 #equal=0  B_m=117 beta_m=117 b_m=117
+  m=12 |T_m|=  64 min slack d-Psi=1 max=28 #equal=0  B_m=167 beta_m=165 b_m=167
+  m=13 |T_m|= 128 min slack d-Psi=2 max=49 #equal=0  B_m=240 beta_m=239 b_m=240
+  m=14 |T_m|= 128 min slack d-Psi=2 max=61 #equal=0  B_m=340 beta_m=335 b_m=340
+  m=15 |T_m|= 256 min slack d-Psi=5 max=103 #equal=0  B_m=486 beta_m=484 b_m=486
+  m=16 |T_m|= 256 min slack d-Psi=5 max=127 #equal=0  B_m=687 beta_m=676 b_m=687
+  n= 1 (Dir,Det) a:1,2  b:1,2  c:1,2  d:1,2  lb_c=2  lb_b=2
+  n= 2 (Dir,Det) a:3,4  b:2,3  c:2,3  d:2,4  (10.4)=4 margin_vs_2b+1=1  lb_d=4  lb_b=3
+  n= 3 (Dir,Det) a:5,7  b:4,6  c:5,7  d:4,6  (10.4)=7 margin_vs_2b+1=2  lb_c=7  lb_b=6
+  n= 4 (Dir,Det) a:9,13  b:7,8  c:6,9  d:7,11  (10.4)=12 margin_vs_2b+1=3  lb_d=11  lb_b=8
+  n= 5 (Dir,Det) a:15,19  b:11,15  c:13,18  d:11,15  (10.4)=18 margin_vs_2b+1=3  lb_c=18  lb_b=15
+  n= 6 (Dir,Det) a:23,30  b:17,19  c:15,21  d:18,26  (10.4)=28 margin_vs_2b+1=5  lb_d=26  lb_b=19
+  n= 7 (Dir,Det) a:35,45  b:26,33  c:30,40  d:25,34  (10.4)=42 margin_vs_2b+1=7  lb_c=40  lb_b=33
+  n= 8 (Dir,Det) a:53,67  b:38,42  c:34,46  d:40,57  (10.4)=60 margin_vs_2b+1=7  lb_d=57  lb_b=42
+  n= 9 (Dir,Det) a:77,97  b:56,70  c:65,85  d:54,72  (10.4)=90 margin_vs_2b+1=13  lb_c=85  lb_b=70
+  n=10 (Dir,Det) a:113,141  b:81,88  c:72,97  d:85,119  (10.4)=126 margin_vs_2b+1=13  lb_d=119  lb_b=88
+  n=11 (Dir,Det) a:163,203  b:117,145  c:135,176  d:113,149  (10.4)=188 margin_vs_2b+1=25  lb_c=175  lb_b=144
+  n=12 (Dir,Det) a:235,291  b:167,181  c:149,199  d:176,244  (10.4)=258 margin_vs_2b+1=23  lb_d=244  lb_b=181
+  n=13 (Dir,Det) a:335,417  b:240,295  c:276,358  d:231,304  (10.4)=384 margin_vs_2b+1=49  lb_c=356  lb_b=293
+  n=14 (Dir,Det) a:481,591  b:340,368  c:304,404  d:358,495  (10.4)=524 margin_vs_2b+1=43  lb_d=494  lb_b=367
+  n=15 (Dir,Det) a:681,845  b:486,596  c:559,723  d:468,614  (10.4)=778 margin_vs_2b+1=97  lb_c=718  lb_b=591
+  n=16 (Dir,Det) a:973,1193  b:687,742  c:614,815  d:723,997  (10.4)=1056 margin_vs_2b+1=83  lb_d=995  lb_b=740
+beta==b for m<=9: True ; beta_10,b_10 = 80 81 ; beta<b for 10<=m<=400: False
+beta<=b for all m<=400: True
+ ratios m=300: {'U': 2.3333333333333335, 'W': 2.9166666666666665, 'Y': 2.8333333333333335, 'Z': 3.4166666666666665, 'b': 2.6666666666666665}
+ ratios m=301: {'U': 3.3333333333333335, 'W': 3.6666666666666665, 'Y': 4.333333333333333, 'Z': 4.666666666666667, 'b': 3.8333333333333335}
+Lemma 7.1 bounds and (8.1)-type identities numerically ok to index 380
+margins n=2..21: [1, 2, 3, 3, 5, 7, 7, 13, 13, 25, 23, 49, 43, 97, 83, 191, 163, 381, 321, 759] True
+min margin (10.4)-(2b+1) over 2<=n<=400: 1
+  base m=20 U: tilde=2365.44 exact=2382
+  base m=20 W: tilde=2956.80 exact=2979
+  base m=20 Y: tilde=2872.32 exact=2895
+  base m=20 Z: tilde=3463.68 exact=3491
+  base m=20 b: tilde=2703.36 exact=2723
+  parity 0: 15 sub-solution inequalities ok for k>=11; smallest slope slack 0.00500 (U, C=0); final min slope 0.6864
+  parity 1: 15 sub-solution inequalities ok for k>=10; smallest slope slack 0.00500 (U, C=0); final min slope 0.5457
+  alpha* fixed point parity 0 {'U': ('7/3', '7/3'), 'Y': ('17/6', '17/6'), 'W': ('35/12', '35/12'), 'Z': ('41/12', '41/12'), 'b': ('8/3', '8/3')}
+  alpha* fixed point parity 1 {'U': ('10/3', '10/3'), 'Y': ('13/3', '13/3'), 'W': ('11/3', '11/3'), 'Z': ('14/3', '14/3'), 'b': ('23/6', '23/6')}
+Theorem I slopes: [0.18321428571428572, 0.7828571428571428, 1.2114285714285715, 1.0403571428571428]
+Theorem I direct inequalities n<=400 ok; sub-solution <= exact for 20<=m<=400
+TOTAL FAILURES: 0

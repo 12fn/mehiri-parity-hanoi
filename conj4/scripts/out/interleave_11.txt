@@ -1,0 +1,54 @@
+structure of the tail of P(a) and the head of Q(b) as stated in the proof of Lemma 3.1: checked for a, b <= 14
+a=1 b=0: 1 interleavings: P1  [Lemma 3.1: OK]
+a=1 b=1: 1 interleavings: P1 Q1  [Lemma 3.1: OK]
+a=1 b=2: 2 interleavings: P1 Q3 | Q1 P1 Q2
+a=1 b=3: 1 interleavings: P1 Q7
+a=1 b=4: 2 interleavings: P1 Q15 | Q1 P1 Q14
+a=1 b=5: 1 interleavings: P1 Q31
+a=1 b=6: 2 interleavings: P1 Q63 | Q1 P1 Q62
+a=2 b=0: 1 interleavings: P3
+a=2 b=1: 2 interleavings: P3 Q1 | P2 Q1 P1  [Lemma 3.1: OK]
+a=2 b=2: 3 interleavings: P3 Q3 | Q1 P3 Q2 | Q1 P2 Q1 P1 Q1  [Lemma 3.1: OK]
+a=2 b=3: 2 interleavings: P3 Q7 | P2 Q1 P1 Q6
+a=2 b=4: 3 interleavings: P3 Q15 | Q1 P3 Q14 | Q1 P2 Q1 P1 Q13
+a=2 b=5: 2 interleavings: P3 Q31 | P2 Q1 P1 Q30
+a=2 b=6: 3 interleavings: P3 Q63 | Q1 P3 Q62 | Q1 P2 Q1 P1 Q61
+a=3 b=0: 1 interleavings: P7
+a=3 b=1: 2 interleavings: P7 Q1 | P4 Q1 P3
+a=3 b=2: 2 interleavings: P7 Q3 | P6 Q1 P1 Q2  [Lemma 3.1: OK]
+a=3 b=3: 3 interleavings: P7 Q7 | P4 Q1 P3 Q6 | P4 Q1 P2 Q1 P1 Q5  [Lemma 3.1: OK]
+a=3 b=4: 2 interleavings: P7 Q15 | P6 Q1 P1 Q14
+a=3 b=5: 3 interleavings: P7 Q31 | P4 Q1 P3 Q30 | P4 Q1 P2 Q1 P1 Q29
+a=3 b=6: 2 interleavings: P7 Q63 | P6 Q1 P1 Q62
+a=4 b=0: 1 interleavings: P15
+a=4 b=1: 2 interleavings: P15 Q1 | P14 Q1 P1
+a=4 b=2: 3 interleavings: P15 Q3 | P12 Q1 P3 Q2 | P12 Q1 P2 Q1 P1 Q1
+a=4 b=3: 2 interleavings: P15 Q7 | P14 Q1 P1 Q6  [Lemma 3.1: OK]
+a=4 b=4: 3 interleavings: P15 Q15 | P12 Q1 P3 Q14 | P12 Q1 P2 Q1 P1 Q13  [Lemma 3.1: OK]
+a=4 b=5: 2 interleavings: P15 Q31 | P14 Q1 P1 Q30
+a=4 b=6: 3 interleavings: P15 Q63 | P12 Q1 P3 Q62 | P12 Q1 P2 Q1 P1 Q61
+a=5 b=0: 1 interleavings: P31
+a=5 b=1: 2 interleavings: P31 Q1 | P28 Q1 P3
+a=5 b=2: 2 interleavings: P31 Q3 | P30 Q1 P1 Q2
+a=5 b=3: 3 interleavings: P31 Q7 | P28 Q1 P3 Q6 | P28 Q1 P2 Q1 P1 Q5
+a=5 b=4: 2 interleavings: P31 Q15 | P30 Q1 P1 Q14  [Lemma 3.1: OK]
+a=5 b=5: 3 interleavings: P31 Q31 | P28 Q1 P3 Q30 | P28 Q1 P2 Q1 P1 Q29  [Lemma 3.1: OK]
+a=5 b=6: 2 interleavings: P31 Q63 | P30 Q1 P1 Q62
+a=6 b=0: 1 interleavings: P63
+a=6 b=1: 2 interleavings: P63 Q1 | P62 Q1 P1
+a=6 b=2: 3 interleavings: P63 Q3 | P60 Q1 P3 Q2 | P60 Q1 P2 Q1 P1 Q1
+a=6 b=3: 2 interleavings: P63 Q7 | P62 Q1 P1 Q6
+a=6 b=4: 3 interleavings: P63 Q15 | P60 Q1 P3 Q14 | P60 Q1 P2 Q1 P1 Q13
+a=6 b=5: 2 interleavings: P63 Q31 | P62 Q1 P1 Q30  [Lemma 3.1: OK]
+a=6 b=6: 3 interleavings: P63 Q63 | P60 Q1 P3 Q62 | P60 Q1 P2 Q1 P1 Q61  [Lemma 3.1: OK]
+a=7 b=6: 2 interleavings: P127 Q63 | P126 Q1 P1 Q62  [Lemma 3.1: OK]
+a=7 b=7: 3 interleavings: P127 Q127 | P124 Q1 P3 Q126 | P124 Q1 P2 Q1 P1 Q125  [Lemma 3.1: OK]
+a=8 b=7: 2 interleavings: P255 Q127 | P254 Q1 P1 Q126  [Lemma 3.1: OK]
+a=8 b=8: 3 interleavings: P255 Q255 | P252 Q1 P3 Q254 | P252 Q1 P2 Q1 P1 Q253  [Lemma 3.1: OK]
+a=9 b=8: 2 interleavings: P511 Q255 | P510 Q1 P1 Q254  [Lemma 3.1: OK]
+a=9 b=9: 3 interleavings: P511 Q511 | P508 Q1 P3 Q510 | P508 Q1 P2 Q1 P1 Q509  [Lemma 3.1: OK]
+a=10 b=9: 2 interleavings: P1023 Q511 | P1022 Q1 P1 Q510  [Lemma 3.1: OK]
+a=10 b=10: 3 interleavings: P1023 Q1023 | P1020 Q1 P3 Q1022 | P1020 Q1 P2 Q1 P1 Q1021  [Lemma 3.1: OK]
+a=11 b=10: 2 interleavings: P2047 Q1023 | P2046 Q1 P1 Q1022  [Lemma 3.1: OK]
+a=11 b=11: 3 interleavings: P2047 Q2047 | P2044 Q1 P3 Q2046 | P2044 Q1 P2 Q1 P1 Q2045  [Lemma 3.1: OK]
+Lemma 3.1 confirmed for all a <= 11: True

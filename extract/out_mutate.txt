@@ -1,0 +1,7 @@
+residue 0: 19/19 mutations rejected so far
+residue 1: 45/45 mutations rejected so far
+residue 2: 64/64 mutations rejected so far
+residue 3: 90/90 mutations rejected so far
+residue 4: 109/109 mutations rejected so far
+residue 5: 135/135 mutations rejected so far
+mutation test: 135 of 135 constants raised by 1 are rejected by part S

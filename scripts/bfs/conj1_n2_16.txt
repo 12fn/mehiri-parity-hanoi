@@ -1,0 +1,15 @@
+n=2 | (a) opt=3 geodesic-states=4 violations=0 | (b) opt=2 geodesic-states=3 violations=0 | (c) opt=2 geodesic-states=3 violations=0 | (d) opt=2 geodesic-states=3 violations=0
+n=3 | (a) opt=5 geodesic-states=6 violations=0 | (b) opt=4 geodesic-states=5 violations=0 | (c) opt=5 geodesic-states=10 violations=0 | (d) opt=4 geodesic-states=5 violations=0
+n=4 | (a) opt=9 geodesic-states=10 violations=0 | (b) opt=7 geodesic-states=13 violations=0 | (c) opt=6 geodesic-states=7 violations=0 | (d) opt=7 geodesic-states=8 violations=0
+n=5 | (a) opt=15 geodesic-states=26 violations=0 | (b) opt=11 geodesic-states=16 violations=0 | (c) opt=13 geodesic-states=15 violations=0 | (d) opt=11 geodesic-states=17 violations=0
+n=6 | (a) opt=23 geodesic-states=32 violations=0 | (b) opt=17 geodesic-states=19 violations=0 | (c) opt=15 geodesic-states=20 violations=0 | (d) opt=18 geodesic-states=28 violations=0
+n=7 | (a) opt=35 geodesic-states=38 violations=0 | (b) opt=26 geodesic-states=36 violations=0 | (c) opt=30 geodesic-states=36 violations=0 | (d) opt=25 geodesic-states=27 violations=0
+n=8 | (a) opt=53 geodesic-states=72 violations=0 | (b) opt=38 geodesic-states=44 violations=0 | (c) opt=34 geodesic-states=44 violations=0 | (d) opt=40 geodesic-states=46 violations=0
+n=9 | (a) opt=77 geodesic-states=88 violations=0 | (b) opt=56 geodesic-states=62 violations=0 | (c) opt=65 geodesic-states=76 violations=0 | (d) opt=54 geodesic-states=60 violations=0
+n=10 | (a) opt=113 geodesic-states=124 violations=0 | (b) opt=81 geodesic-states=92 violations=0 | (c) opt=72 geodesic-states=78 violations=0 | (d) opt=85 geodesic-states=95 violations=0
+n=11 | (a) opt=163 geodesic-states=184 violations=0 | (b) opt=117 geodesic-states=127 violations=0 | (c) opt=135 geodesic-states=142 violations=0 | (d) opt=113 geodesic-states=124 violations=0
+n=12 | (a) opt=235 geodesic-states=254 violations=0 | (b) opt=167 geodesic-states=174 violations=0 | (c) opt=149 geodesic-states=159 violations=0 | (d) opt=176 geodesic-states=191 violations=0
+n=13 | (a) opt=335 geodesic-states=348 violations=0 | (b) opt=240 geodesic-states=255 violations=0 | (c) opt=276 geodesic-states=287 violations=0 | (d) opt=231 geodesic-states=238 violations=0
+n=14 | (a) opt=481 geodesic-states=510 violations=0 | (b) opt=340 geodesic-states=351 violations=0 | (c) opt=304 geodesic-states=319 violations=0 | (d) opt=358 geodesic-states=369 violations=0
+n=15 | (a) opt=681 geodesic-states=702 violations=0 | (b) opt=486 geodesic-states=497 violations=0 | (c) opt=559 geodesic-states=575 violations=0 | (d) opt=468 geodesic-states=479 violations=0
+n=16 | (a) opt=973 geodesic-states=994 violations=0 | (b) opt=687 geodesic-states=703 violations=0 | (c) opt=614 geodesic-states=625 violations=0 | (d) opt=723 geodesic-states=738 violations=0

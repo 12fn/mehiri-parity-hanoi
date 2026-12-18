@@ -1,0 +1,35 @@
+n= 4 b : |S_A|=3 |S_B|=3 shuffles=2 nu after j=[2, 3] crossings=2 canonical-only=False
+n= 4 cd: |S_A|=3 |S_B|=2 shuffles=1 nu after j=[1] crossings=1 canonical-only=True
+n= 5 b : |S_A|=6 |S_B|=3 shuffles=3 nu after j=[2, 3] crossings=2 canonical-only=False
+n= 5 cd: |S_A|=7 |S_B|=2 shuffles=2 nu after j=[1] crossings=1 canonical-only=True
+n= 6 b : |S_A|=6 |S_B|=7 shuffles=2 nu after j=[7] crossings=1 canonical-only=True
+n= 6 cd: |S_A|=7 |S_B|=4 shuffles=3 nu after j=[1] crossings=1 canonical-only=True
+n= 7 b : |S_A|=12 |S_B|=7 shuffles=3 nu after j=[7] crossings=1 canonical-only=True
+n= 7 cd: |S_A|=15 |S_B|=4 shuffles=2 nu after j=[1] crossings=1 canonical-only=True
+n= 8 b : |S_A|=12 |S_B|=15 shuffles=2 nu after j=[15] crossings=1 canonical-only=True
+n= 8 cd: |S_A|=15 |S_B|=8 shuffles=3 nu after j=[1] crossings=1 canonical-only=True
+n= 9 b : |S_A|=24 |S_B|=15 shuffles=3 nu after j=[15] crossings=1 canonical-only=True
+n= 9 cd: |S_A|=31 |S_B|=8 shuffles=2 nu after j=[1] crossings=1 canonical-only=True
+n=10 b : |S_A|=24 |S_B|=31 shuffles=2 nu after j=[31] crossings=1 canonical-only=True
+n=10 cd: |S_A|=31 |S_B|=16 shuffles=3 nu after j=[1] crossings=1 canonical-only=True
+n=11 b : |S_A|=48 |S_B|=31 shuffles=3 nu after j=[31] crossings=1 canonical-only=True
+n=11 cd: |S_A|=63 |S_B|=16 shuffles=2 nu after j=[1] crossings=1 canonical-only=True
+n=12 b : |S_A|=48 |S_B|=63 shuffles=2 nu after j=[63] crossings=1 canonical-only=True
+n=12 cd: |S_A|=63 |S_B|=32 shuffles=3 nu after j=[1] crossings=1 canonical-only=True
+n=13 b : |S_A|=96 |S_B|=63 shuffles=3 nu after j=[63] crossings=1 canonical-only=True
+n=13 cd: |S_A|=127 |S_B|=32 shuffles=2 nu after j=[1] crossings=1 canonical-only=True
+n=14 b : |S_A|=96 |S_B|=127 shuffles=2 nu after j=[127] crossings=1 canonical-only=True
+n=14 cd: |S_A|=127 |S_B|=64 shuffles=3 nu after j=[1] crossings=1 canonical-only=True
+n=15 b : |S_A|=192 |S_B|=127 shuffles=3 nu after j=[127] crossings=1 canonical-only=True
+n=15 cd: |S_A|=255 |S_B|=64 shuffles=2 nu after j=[1] crossings=1 canonical-only=True
+n=16 b : |S_A|=192 |S_B|=255 shuffles=2 nu after j=[255] crossings=1 canonical-only=True
+n=16 cd: |S_A|=255 |S_B|=128 shuffles=3 nu after j=[1] crossings=1 canonical-only=True
+n=17 b : |S_A|=384 |S_B|=255 shuffles=3 nu after j=[255] crossings=1 canonical-only=True
+n=17 cd: |S_A|=511 |S_B|=128 shuffles=2 nu after j=[1] crossings=1 canonical-only=True
+n=18 b : |S_A|=384 |S_B|=511 shuffles=2 nu after j=[511] crossings=1 canonical-only=True
+n=18 cd: |S_A|=511 |S_B|=256 shuffles=3 nu after j=[1] crossings=1 canonical-only=True
+n=19 b : |S_A|=768 |S_B|=511 shuffles=3 nu after j=[511] crossings=1 canonical-only=True
+n=19 cd: |S_A|=1023 |S_B|=256 shuffles=2 nu after j=[1] crossings=1 canonical-only=True
+n=20 b : |S_A|=768 |S_B|=1023 shuffles=2 nu after j=[1023] crossings=1 canonical-only=True
+n=20 cd: |S_A|=1023 |S_B|=512 shuffles=3 nu after j=[1] crossings=1 canonical-only=True
+SHUFFLES: ALL OK

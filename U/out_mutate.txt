@@ -1,0 +1,18 @@
+M1  residue 0, F[21]#0: constant + 1: checker REJECTS (failing parts: J, S) -> as expected [121s]
+M2  residue 3, SI[11]#0: coefficient of 2^k + 1/4: checker REJECTS (failing parts: S, UB-sym, UB-int) -> as expected [119s]
+M3  residue 2, beta: constant - 1: checker REJECTS (failing parts: S, R, UB-sym, UB-int, UCD-sym, UCD-int) -> as expected [116s]
+M4  integer table of level 17, first F anchor + 1: checker REJECTS (failing parts: I) -> as expected [111s]
+M5  integer table of level 30, beta - 1: checker REJECTS (failing parts: I, J, UB-int, UCD-int) -> as expected [121s]
+M6  all residues, F[11]#0: constant - 1 (table check): checker REJECTS (failing parts: J, S) -> as expected [119s]
+M7  all residues, SI[11]#0: constant - 1 (U parts only): checker REJECTS (failing parts: UB-sym, UB-int) -> as expected [46s]
+M8  all residues, all SII anchors: 2^k-coefficient - 1 (U parts only): checker REJECTS (failing parts: UB-sym, UCD-sym) -> as expected [46s]
+M9  all residues, beta and obj + 1 (U parts only): checker REJECTS (failing parts: UB-int, UCD-int) -> as expected [46s]
+M10 all residues, all F[21] anchors: 2^k-coefficient - 1 (U parts only): checker REJECTS (failing parts: UB-sym, UCD-sym) -> as expected [44s]
+M11 rule: no exemption for the branch through X: checker REJECTS (failing parts: UB-sym, UB-int, UCD-sym, UCD-int) -> as expected [43s]
+M12 rule: exempt F2Det (two moves of the window disc) instead of F2Dir: checker REJECTS (failing parts: UB-sym, UB-int, UCD-sym, UCD-int) -> as expected [43s]
+M15 all residues, F[21]#0: constant - 1 (full check): checker REJECTS (failing parts: J, S) -> as expected [109s]
+M13 rigidity enumerator finds the two optimal crossings of (b) at n = 4 and n = 5: as expected
+M14 rigidity enumerator with a weakened move rule (source peg not checked) no longer certifies rigidity: as expected
+M0  unmutated tables, U parts: checker ACCEPTS -> as expected
+K1  control: all residues, F[21]#0: constant - 1 (U parts only; harmless weakening): checker ACCEPTS -> as expected (accepted here, rejected by the table parts in M15)
+MUTATION TEST: ALL MUTATIONS REJECTED (15 mutations, 2 controls)   [1167s]

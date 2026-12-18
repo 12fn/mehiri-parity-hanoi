@@ -1,0 +1,42 @@
+MUT tower (0, (0, 2, 0, 2, 0, 2), 2) (Fraction(1, 1), Fraction(4, 1))
+S: residue 0: step from the closed forms of residue 5: 19 constants, identical to the closed forms: True
+S: residue 1: step from the closed forms of residue 0: 26 constants, identical to the closed forms: True
+S: residue 2: step from the closed forms of residue 1: 19 constants, identical to the closed forms: True
+S: residue 3: step from the closed forms of residue 2: 26 constants, identical to the closed forms: True
+S: residue 4: step from the closed forms of residue 3: 19 constants, identical to the closed forms: True
+S: residue 5: step from the closed forms of residue 4: 26 constants, identical to the closed forms: True
+S': same result with the representatives m = 90..95: True
+X: 58 evaluations of symbolic three-peg costs compared with h3walk: 0 mismatches
+    TOWER FORM FAILS (0, (0, 2, 0, 2, 0, 2), 2) 1 4 69 (1)*2^k+(0)*k+(5)
+T: 22 tower costs cost_n(T_a, events, T_b) = A*2^n + C: base n = 6 and induction step for n >= 7: False
+      cost(T_0, empty pegs [], T_1) = 1*2^n + (-1)
+      cost(T_0, empty pegs [], T_2) = 1*2^n + (-1)
+      cost(T_0, empty pegs [0], T_0) = 1*2^n + (0)
+      cost(T_0, empty pegs [0, 2], T_2) = 1*2^n + (1)
+      cost(T_0, empty pegs [0, 2, 0], T_0) = 1*2^n + (2)
+      cost(T_0, empty pegs [0, 2, 0, 2], T_2) = 1*2^n + (3)
+      cost(T_0, empty pegs [0, 2, 0, 2, 0], T_0) = 1*2^n + (4)
+      cost(T_0, empty pegs [0, 2, 0, 2, 0, 2], T_2) = 1*2^n + (4)
+      cost(T_0, empty pegs [0, 2, 0, 2, 0, 2, 0], T_0) = 1*2^n + (6)
+      cost(T_0, empty pegs [0, 2, 0, 2, 0, 2, 0, 2], T_2) = 1*2^n + (7)
+      cost(T_1, empty pegs [], T_0) = 1*2^n + (-1)
+      cost(T_1, empty pegs [], T_2) = 1*2^n + (-1)
+      cost(T_2, empty pegs [], T_0) = 1*2^n + (-1)
+      cost(T_2, empty pegs [], T_1) = 1*2^n + (-1)
+      cost(T_2, empty pegs [2], T_2) = 1*2^n + (0)
+      cost(T_2, empty pegs [2, 0], T_0) = 1*2^n + (1)
+      cost(T_2, empty pegs [2, 0, 2], T_2) = 1*2^n + (2)
+      cost(T_2, empty pegs [2, 0, 2, 0], T_0) = 1*2^n + (3)
+      cost(T_2, empty pegs [2, 0, 2, 0, 2], T_2) = 1*2^n + (4)
+      cost(T_2, empty pegs [2, 0, 2, 0, 2, 0], T_0) = 1*2^n + (5)
+      cost(T_2, empty pegs [2, 0, 2, 0, 2, 0, 2], T_2) = 1*2^n + (6)
+      cost(T_2, empty pegs [2, 0, 2, 0, 2, 0, 2, 0], T_0) = 1*2^n + (7)
+B: level 30: gen.py (integers) equals the closed forms: True
+B: level 31: gen.py (integers) equals the closed forms: True
+B: level 32: gen.py (integers) equals the closed forms: True
+B: level 33: gen.py (integers) equals the closed forms: True
+B: level 34: gen.py (integers) equals the closed forms: True
+B: level 35: gen.py (integers) equals the closed forms: True
+B: level 36: gen.py (integers) equals the closed forms: True
+R: closed forms of beta, obj satisfy the recursions of b, c (odd), d (even) and agree with them at m = 28..36: True
+CERTIFICATE FAILED

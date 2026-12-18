@@ -1,0 +1,8 @@
+integer tables built here for m <= 30 coincide with gen.py's: True
+residue 0 terms 4100 undominated 0 beta choice {((0, 2), (2, 2)): 'AB', ((0, 2), (2, 1)): 'AB', ((0, 1), (2, 2)): 'AB', ((0, 1), (2, 1)): 'AB'} tower events max 8
+residue 1 terms 2769 undominated 0 beta choice {((0, 2), (2, 2)): 'AB', ((0, 2), (2, 1)): 'AB', ((0, 1), (2, 2)): 'AB', ((0, 1), (2, 1)): 'AB'} tower events max 8
+residue 2 terms 4100 undominated 0 beta choice {((0, 2), (2, 2)): 'AB', ((0, 2), (2, 1)): 'AB', ((0, 1), (2, 2)): 'AB', ((0, 1), (2, 1)): 'AB'} tower events max 8
+residue 3 terms 2769 undominated 0 beta choice {((0, 2), (2, 2)): 'AB', ((0, 2), (2, 1)): 'AB', ((0, 1), (2, 2)): 'AB', ((0, 1), (2, 1)): 'AB'} tower events max 8
+residue 4 terms 4100 undominated 0 beta choice {((0, 2), (2, 2)): 'AB', ((0, 2), (2, 1)): 'AB', ((0, 1), (2, 2)): 'AB', ((0, 1), (2, 1)): 'AB'} tower events max 8
+residue 5 terms 2769 undominated 0 beta choice {((0, 2), (2, 2)): 'AB', ((0, 2), (2, 1)): 'AB', ((0, 1), (2, 2)): 'AB', ((0, 1), (2, 1)): 'AB'} tower events max 8
+anchors.json written: 2192350 bytes

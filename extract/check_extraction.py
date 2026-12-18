@@ -1,0 +1,532 @@
+#!/usr/bin/env python3
+# extract/check_extraction.py -- checker for extraction.md (Mehiri's Conjecture 2, lower-bound step).
+# Standard library only; all arithmetic is exact (int / fractions.Fraction).  It does NOT import gate3/gen.py,
+# gate3/h3walk.py or gate3/cert.py (except, optionally, with --gen, to compare final numbers).
+#
+# It reads anchors.json (the machine-readable tables printed in extraction.md) and checks
+#   T  the tower-cost formula of Lemma E2 (induction on the height, base N0)                          [Section 3]
+#   H  the heights and 2^mu of Lemma E4 against direct counting                                       [Section 5]
+#   I  for every level 1 <= m <= M0: every term of the step built from the level-(m-1) table is
+#      dominated by an anchor of the level-m table; beta_m, obj_m inequalities; beta_m = b_m etc.     [Section 9.3]
+#   J  the integer table of level M0 is the closed-form table evaluated at k = M0/2                   [Section 8]
+#   S  for every residue r mod 6: every term of the step built from the closed forms of residue r-1
+#      is dominated by a closed-form anchor of residue r, for ALL k >= K0 (criterion of Lemma E5)     [Sections 6, 7]
+#   D  every case listed in anchors.json ("cases": one displayed inequality each) holds, from the listed data only,
+#      and the listed cases are exactly the terms enumerated in S (completeness)
+#   R  the closed forms of beta, obj satisfy the recursions of b, c, d                                [Section 9]
+#   X  numbers: beta_m, obj_m of the tables for m <= 140 against b_m, c_m/d_m and gate3/out_gen_140.txt
+# usage: python3 check_extraction.py [--gen] [--quick]
+import sys, os, json, itertools, time
+from fractions import Fraction as Fr
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ------------------------------------------------------------------ numbers: ints, or forms a*2^k + b*k + c
+class Incomparable(Exception): pass
+class Form:
+    """a*2^k + b*k + c as a function of the integer k >= Form.K0.  sign() is decided for ALL k >= K0 (Lemma E5) or raises."""
+    K0 = None
+    __slots__ = ('a', 'b', 'c')
+    def __init__(s, a, b=0, c=0): s.a = Fr(a); s.b = Fr(b); s.c = Fr(c)
+    @staticmethod
+    def of(x): return x if isinstance(x, Form) else Form(0, 0, x)
+    def __add__(s, o): o = Form.of(o); return Form(s.a + o.a, s.b + o.b, s.c + o.c)
+    __radd__ = __add__
+    def __sub__(s, o): o = Form.of(o); return Form(s.a - o.a, s.b - o.b, s.c - o.c)
+    def key(s): return (s.a, s.b, s.c)
+    def __eq__(s, o): return s.key() == Form.of(o).key()
+    def __hash__(s): return hash(s.key())
+    def at(s, k): return s.a * 2 ** k + s.b * k + s.c
+    def sign(s):
+        if s.key() == (0, 0, 0): return 0
+        K = Form.K0
+        for sg in (1, -1):
+            a, b, c = sg * s.a, sg * s.b, sg * s.c
+            # f(K) > 0 and f(k+1) - f(k) = a*2^k + b >= a*2^K + b >= 0 for k >= K (needs a >= 0)
+            if a >= 0 and a * 2 ** K + b >= 0 and a * 2 ** K + b * K + c > 0: return sg
+        raise Incomparable(repr(s))
+    def __repr__(s): return f"({s.a})*2^k+({s.b})*k+({s.c})"
+def lt(x, y):
+    if isinstance(x, Form) or isinstance(y, Form): return (Form.of(y) - x).sign() > 0
+    return x < y
+def le(x, y):
+    """x <= y, certified; an undecidable comparison of forms counts as False"""
+    if isinstance(x, Form) or isinstance(y, Form):
+        try: return (Form.of(y) - x).sign() >= 0
+        except Incomparable: return False
+    return x <= y
+def shifted(coef, s):
+    """the form coef in the variable k' = k - s, rewritten in k"""
+    a, b, c = coef
+    return Form(Fr(a) / 2 ** s, b, Fr(c) - Fr(b) * s)
+
+# ------------------------------------------------------------------ constrained three-peg walks (Section 2, 3)
+def norm(ev):
+    out = []
+    for e in ev:
+        if not out or out[-1] != e: out.append(e)
+    return tuple(out)
+class Eng:
+    """cost(x, ev, y) by the recursion of Lemma E1 (= Lemma G3.1).  A configuration is (base, top, th): a tower of
+    `th` discs on peg `base` with the larger discs top[0] < top[1] < ... on the pegs listed.  sym=False: th is the
+    number of discs.  sym=True: the tower has k + th discs, k >= Form.K0 a variable, and costs are Forms; towers with
+    events 'peg empty' are then evaluated by the formula of Lemma E2 (which part T proves)."""
+    N0 = 6; RMAX = 8
+    def __init__(s, sym): s.sym = sym; s.memo = {}; s.rmax = 0; s.shape = {}; s.minth = 0; s.dcalls = 0
+    def cfg(s, base, top, th):
+        top = tuple(top)
+        while True:
+            if not s.sym and th == 0 and top: base = top[0]
+            if top and top[0] == base: top = top[1:]; th += 1; continue
+            break
+        if not s.sym and th == 0: base = 0
+        return (base, top, th)
+    def total(s, x): return x[2] + len(x[1])
+    def peel(s, x):
+        base, top, th = x
+        return (top[-1], s.cfg(base, top[:-1], th)) if top else (base, s.cfg(base, (), th - 1))
+    def sat(s, x, e):
+        p, dl = e; base, top, th = x
+        rem = max(dl - len(top), 0)                       # tower discs out of the scope of the event
+        if s.sym:
+            assert rem <= 4 and Form.K0 + th - rem >= 1  # the tower is taller than the part out of scope
+            tin = True
+        else: tin = th - rem > 0
+        return not (tin and base == p) and p not in top[:max(len(top) - dl, 0)]
+    def tower(s, a, pegs, b, th):
+        """Lemma E2: n = k + th >= N0 discs"""
+        assert Form.K0 + th >= s.N0, "tower too small for Lemma E2"
+        r = len(pegs); s.rmax = max(s.rmax, r); s.minth = min(s.minth, th)
+        if r == 0: assert a != b; return Form(Fr(2) ** th, 0, -1)
+        assert r <= s.RMAX and a in (0, 2) and all(pegs[i] == (a if i % 2 == 0 else 2 - a) for i in range(r)) and b == pegs[-1]
+        return Form(Fr(2) ** th, 0, r - 1)
+    def cost(s, x, ev, y, force=False):
+        assert s.total(x) == s.total(y)
+        ev = list(norm(ev))
+        while ev and s.sat(x, ev[0]): ev.pop(0)           # (W4)
+        while ev and s.sat(y, ev[-1]): ev.pop()
+        ev = tuple(ev)
+        if any(dl > 0 for _, dl in ev): s.dcalls += 1     # (never happens in the whole check: see part S)
+        if not s.sym and s.total(x) == 0: return 0
+        if not ev and x == y: return 0
+        key = (x, ev, y)
+        if not force:
+            if s.sym and not x[1] and not y[1] and all(dl == 0 for _, dl in ev):
+                return s.tower(x[0], tuple(p for p, _ in ev), y[0], x[2])
+            if key in s.memo: return s.memo[key]
+        p, xs = s.peel(x); q, ys = s.peel(y); r = len(ev)
+        evs = tuple((pp, max(dl - 1, 0)) for pp, dl in ev); blk = [dl == 0 for _, dl in ev]
+        tw = [s.cfg(l, (), s.total(x) - 1) for l in range(3)]
+        dist = {(p, 0, -1): 0}; changed = True
+        while changed:                                    # shortest paths in the graph of Lemma E1 (label correcting)
+            changed = False
+            for (d, i, t), c in list(dist.items()):
+                src = xs if t < 0 else tw[t]
+                for i2 in range(i, r + 1):
+                    if i2 > i and ev[i2 - 1][0] == d and blk[i2 - 1]: break
+                    for d2 in range(3):
+                        if d2 == d: continue
+                        l = 3 - d - d2; c2 = c + s.cost(src, evs[i:i2], tw[l]) + 1; old = dist.get((d2, i2, l))
+                        if old is None or lt(c2, old): dist[(d2, i2, l)] = c2; changed = True
+        best = None
+        for (d, i, t), c in dist.items():
+            if d == q and not any(ev[j][0] == d and blk[j] for j in range(i, r)):
+                v = c + s.cost(xs if t < 0 else tw[t], evs[i:], ys)
+                if best is None or lt(v, best): best = v
+        assert best is not None
+        if not force:
+            s.memo[key] = best
+            if s.sym: s.shape[key] = best
+        return best
+
+# ------------------------------------------------------------------ the step (Sections 4-6)
+def cls(i): return i % 2
+def nd(X, l): return (l + 1) // 2 if X == 1 else l // 2       # number of discs of class X among 1..l
+SEP = ('s',)
+def descs(level, X, j, lo):
+    """the nodes of G_level(X, j): class X = tower on j; free digits (in {j,1}) of the discs lo < i <= level explicit"""
+    free = [i for i in range(level, lo, -1) if cls(i) != X]
+    return [('g', X, j, tuple(zip(free, ch))) for ch in itertools.product((j, 1), repeat=len(free))]
+def digit(N, i):
+    if N[0] == 's': return 1
+    if cls(i) == N[1]: return N[2]
+    return dict(N[3])[i]
+def tok(N, X):
+    """token of the node N in class X: tower token ('c', (), j, j, ()) or event token ('o', (peg 2-j empty,))"""
+    if N[0] == 's': return ('c', (), 1, 1, ())
+    if N[1] == X: return ('c', (), N[2], N[2], ())
+    return ('o', ((2 - N[2], 0),))
+EMPTY = ('o', ())
+def striptail(ev):
+    ev = list(norm(ev))
+    while ev and ev[-1][0] == 0: ev.pop()                 # the targets have free digits in {1,2}: 'peg 0 empty' holds there
+    return tuple(ev)
+def subseq(u, v):
+    it = iter(v)
+    return all(e in it for e in u)
+class Step:
+    """One level m of the step.  n = (n_0, n_1): numbers of discs <= lo of the two classes; two_mu = 2^mu."""
+    def __init__(s, m, eng, n, two_mu):
+        s.m = m; s.lo = max(m - 4, 0); s.eng = eng; s.n = n; s.two_mu = two_mu; s.memo = {}
+    def tower(s, X, j): return s.eng.cfg(j, (), s.n[X])
+    def cat(s, X, s1, s2):
+        """concatenate two summaries of class-X token chains; returns (summary, cost between two towers that meet)"""
+        if s1[0] == 'o':
+            if s2[0] == 'o': return ('o', norm(s1[1] + s2[1])), 0
+            return ('c', norm(s1[1] + s2[1]), s2[2], s2[3], s2[4]), 0
+        if s2[0] == 'o': return ('c', s1[1], s1[2], s1[3], norm(s1[4] + s2[1])), 0
+        return ('c', s1[1], s1[2], s2[3], s2[4]), s.eng.cost(s.tower(X, s1[3]), s1[4] + s2[1], s.tower(X, s2[2]))
+    def gate(s, kk, a, b):
+        """Gamma_kk(a, b) (Corollary 2.2), as nodes of level kk - 1"""
+        if {a, b} == {0, 2}: return [SEP]
+        return descs(kk - 1, cls(kk), 2 - (a if b == 1 else b), s.lo)
+    def expand(s, X, Y, kk):
+        """E(X, Y, kk) of Section 4: {(summary class 0, summary class 1): (smallest constant, one itinerary)}"""
+        key = (X, Y, kk)
+        if key in s.memo: return s.memo[key]
+        if kk == s.lo: res = {(EMPTY, EMPTY): (0, ())}
+        else:
+            p = digit(X, kk); q = digit(Y, kk)
+            if p == q: res = s.expand(X, Y, kk - 1)
+            else:
+                res = {}; r = 3 - p - q
+                def put(tab, add):
+                    for kk2, (v, it) in tab.items():
+                        old = res.get(kk2)
+                        if old is None or lt(v + add, old[0]): res[kk2] = (v + add, it)
+                for U in s.gate(kk, p, q): put(s.chain([X, U, Y], kk - 1, [(kk, p, q, U)]), 1)
+                for U1 in s.gate(kk, p, r):
+                    for U2 in s.gate(kk, r, q): put(s.chain([X, U1, U2, Y], kk - 1, [(kk, p, r, U1), (kk, r, q, U2)]), 2)
+        s.memo[key] = res
+        return res
+    def chain(s, nodes, kk, marks):
+        cur = s.expand(nodes[0], nodes[1], kk)
+        for idx in range(1, len(nodes) - 1):
+            U = nodes[idx]; nxt = s.expand(U, nodes[idx + 1], kk); t0 = tok(U, 0); t1 = tok(U, 1); new = {}
+            for (a0, a1), (c1, it1) in cur.items():
+                b0, ad0 = s.cat(0, a0, t0); b1, ad1 = s.cat(1, a1, t1)
+                for (e0, e1), (c2, it2) in nxt.items():
+                    f0, x0 = s.cat(0, b0, e0); f1, x1 = s.cat(1, b1, e1)
+                    v = c1 + c2 + ad0 + ad1 + x0 + x1; old = new.get((f0, f1))
+                    if old is None or lt(v, old[0]): new[(f0, f1)] = (v, it1 + (marks[idx - 1],) + it2)
+            cur = new
+        return cur
+    def finish(s, E, w, zend, anchors, Xa, Xv, C0, tag):
+        """completion rule.  first leg >= kappa + cost(a, po, w_low) (class Xa); second legs E.  Yields terms
+        (constant, new anchor (cfg, events) or None, provenance)."""
+        red = {}
+        for (s0, s1), (c, it) in E.items():
+            ss = (s0, s1); add = 0; full = [None, None]
+            for X in (0, 1):
+                f, ad = s.cat(X, tok(w, X), ss[X]); add = add + ad
+                if X != Xv:
+                    f, ad = s.cat(X, f, tok(zend, X)); add = add + ad
+                full[X] = f
+            fa = full[Xa]; fo = full[1 - Xa]
+            assert fo[0] == 'c' and fo[1] == ()           # the other class starts with the tower token of w
+            keyA = ('o', fa[1]) if fa[0] == 'o' else ('c', fa[1], fa[2])
+            if Xv is None: assert fa[0] == 'c' and fa[4] == () and fo[4] == (); nb = None
+            elif Xv == Xa: nb = ('same',) if fa[0] == 'o' else ('T', fa[3], striptail(fa[4]))
+            else: assert fa[0] == 'c' and fa[4] == (); nb = ('T', fo[3], striptail(fo[4]))
+            v = c + add; old = red.get((keyA, nb))
+            if old is None or lt(v, old[0]): red[(keyA, nb)] = (v, it)
+        out = []
+        for (keyA, nb), (v, it) in red.items():
+            for idx, (kap, a, po) in enumerate(anchors):
+                tot = C0 + kap + v; first = None
+                if keyA[0] == 'c': first = s.eng.cost(a, po + keyA[1], s.tower(Xa, keyA[2])); tot = tot + first
+                if nb is None: anc = None
+                elif nb[0] == 'same': anc = (a, striptail(po + keyA[1]))
+                else: anc = (s.tower(Xv, nb[1]), nb[2])
+                out.append((tot, anc, (tag, idx, w, it, zend)))
+        return out
+    def run(s, prev):
+        """prev = {'F','SI','SII': {cond: [(kappa, cfg, events)]}, 'beta'} of level m-1 (anchors already as engine
+        configurations).  Returns terms {'F','SI','SII': {cond: [(kappa, cfg, events, provenance)]}} and the
+        requirements for beta: (list over tau of (terms A, terms B), detour term)."""
+        m = s.m; lo = s.lo; phi = cls(m); c = 1 - phi; k = m - 1; hi = max(m - 3, 0); eng = s.eng
+        Fp, SIp, SIIp, bp = prev['F'], prev['SI'], prev['SII'], prev['beta']
+        T = {'F': {}, 'SI': {}, 'SII': {}}
+        rel = lambda cond, lvl: tuple((lvl - i, d) for i, d in cond)
+        get = lambda P, cond: P[rel(cond, m - 1)]
+        def add(nm, cond, kap, a, po, prov): T[nm].setdefault(rel(cond, m), []).append((kap, a, norm(po), prov))
+        def mir(lst): return [(kap, eng.cfg(2 - a[0], tuple(2 - d for d in a[1]), a[2]), tuple((2 - p, dl) for p, dl in po)) for kap, a, po in lst]
+        mirc = lambda cond: tuple((i, 2 - d) for i, d in cond)
+        W2 = descs(k, phi, 2, lo); W0 = descs(k, phi, 0, lo)       # T_{m-1} = Gamma_m(0,1) and its mirror Gamma_m(1,2)
+        for zp in descs(k, c, 2, lo):                              # z' in T'_{m-1}; targets z = z'.q of F_m and SI_m
+            zc = zp[3]; c2 = ((m, 2),) + zc; c1 = ((m, 1),) + zc
+            for i, (kap, a, po) in enumerate(get(SIIp, zc)):
+                add('F', c2, 1 + bp + kap, a, po, ('F2Dir', i))                                   # F, q=2, Dir
+                add('SI', c1, kap, a, po, ('SI1', i))                                             # SI, q=1
+                add('SI', c2, s.two_mu + s.two_mu + kap, a, po, ('SI2Det', i))                           # SI, q=2, Det
+            for w1 in W2:                                                                         # F, q=2, Det
+                for w2 in W0:
+                    E = s.chain([w1, w2, zp], k, [(m, 1, 2, w2)])
+                    for v, anc, pv in s.finish(E, w1, zp, get(Fp, w1[3]), c, phi, 2, 'F2Det'): add('F', c2, v, anc[0], anc[1], pv)
+            for w in W2:                                                                          # F, q=1, Dir
+                for v, anc, pv in s.finish(s.chain([w, zp], k, []), w, zp, get(Fp, w[3]), c, phi, 1, 'F1Dir'): add('F', c1, v, anc[0], anc[1], pv)
+            for w in W0:
+                anch = mir(get(SIp, mirc(w[3]))); E = s.chain([w, zp], k, [])
+                for v, anc, pv in s.finish(E, w, zp, anch, c, phi, 2 + bp, 'F1Det'): add('F', c1, v, anc[0], anc[1], pv)   # F, q=1, Det
+                for v, anc, pv in s.finish(E, w, zp, anch, c, phi, 1, 'SI2Dir'): add('SI', c2, v, anc[0], anc[1], pv)      # SI, q=2, Dir
+        for zp in descs(k, phi, 2, lo):                            # z' in T_{m-1}; targets z = z'.2 of SII_m
+            zc = zp[3]
+            cst = tuple((i, d) for i, d in zc if i > hi); ext = tuple(d for i, d in reversed(zc) if i <= hi)
+            def addx(v, a, po, pv):                                # extension by the digit of disc m-3
+                add('SII', cst, v, eng.cfg(a[0], a[1] + ext, a[2]), tuple((p, dl + len(ext)) for p, dl in po), pv)
+            for w in W0:                                                                          # SII, Dir
+                for v, anc, pv in s.finish(s.chain([w, zp], k, []), w, zp, mir(get(SIp, mirc(w[3]))), c, c, 1, 'SIIDir'): addx(v, anc[0], anc[1], pv)
+            for i, (kap, a, po) in enumerate(get(SIp, zc)): addx(s.two_mu + s.two_mu + kap, a, po, ('SIIDet', i, zp))   # SII, Det
+        req = []
+        for w in W2:                                               # beta: Dir through w, bounds (A) and (B)
+            A = [(k1 + k2 + eng.cost(a1, p1 + ((0, 0),) + p2[::-1], a2), (i1, i2)) for i1, (k1, a1, p1) in enumerate(get(Fp, w[3])) for i2, (k2, a2, p2) in enumerate(get(SIp, w[3]))]
+            Bv = [(v, pv) for v, _, pv in s.finish(s.chain([w, SEP], k, []), w, SEP, get(Fp, w[3]), c, None, 0, 'betaB')]
+            req.append((rel(w[3], m - 1), A, Bv))
+        return T, req, bp + s.two_mu + s.two_mu
+def tup(x): return tuple(tup(y) for y in x) if isinstance(x, list) else x
+def derive(st, prev, tag, prior, w, itin, zend, cond):
+    """Section 7: the term of one itinerary, computed directly from the token chains (no use of expand/chain/cat).
+    Returns (constant, configuration, events, pieces); pieces = list of (class, from, events, to, cost)."""
+    m = st.m; eng = st.eng; phi = cls(m); c = 1 - phi; bp = prev['beta']
+    mirl = lambda lst: [(kap, eng.cfg(2 - a[0], tuple(2 - d for d in a[1]), a[2]), tuple((2 - p, dl) for p, dl in po)) for kap, a, po in lst]
+    if tag in ('F2Dir', 'SI1', 'SI2Det'):                  # copies of SII_{m-1}[cond(z')]
+        kap, a, po = prev['SII'][((1, dict(cond)[2]),)][prior]
+        return {'F2Dir': 1 + bp, 'SI1': 0, 'SI2Det': st.two_mu + st.two_mu}[tag] + kap, a, po, []
+    if tag == 'SIIDet':                                    # SI_{m-1}[cond(z')], extended by the digit of disc m-3
+        zc = dict(zend[3]); kap, a, po = prev['SI'][((0, zc[m - 1]), (2, zc[m - 3]))][prior]
+        return st.two_mu + st.two_mu + kap, eng.cfg(a[0], a[1] + (zc[m - 3],), a[2]), tuple((p, dl + 1) for p, dl in po), []
+    wc = dict(w[3]); key = ((0, wc[m - 1]), (2, wc[m - 3]))
+    if tag in ('F2Det', 'F1Dir'): anchors = prev['F'][key]
+    else: anchors = mirl(prev['SI'][tuple((i, 2 - d) for i, d in key)])
+    C0 = {'F2Det': 2, 'F1Dir': 1, 'F1Det': 2 + bp, 'SI2Dir': 1, 'SIIDir': 1}[tag]
+    Xa = c; Xv = c if tag == 'SIIDir' else phi
+    kap, a, po = anchors[prior]; nodes = [w] + [mv[3] for mv in itin]; tot = C0 + kap + len(itin); pieces = []; new = None
+    for X in (0, 1):
+        toks = [tok(N, X) for N in nodes] + ([tok(zend, X)] if X != Xv else [])
+        cur = a if X == Xa else None; evs = list(po) if X == Xa else []
+        for t in toks:
+            if t[0] == 'o': evs += list(t[1]); continue
+            T = st.tower(X, t[2])
+            if cur is not None:
+                cst = eng.cost(cur, tuple(evs), T); tot = tot + cst; pieces.append((X, cur, norm(evs), T, cst))
+            cur = T; evs = []
+        if X == Xv: new = (cur, striptail(evs))
+        else: assert not evs
+    if tag == 'SIIDir':
+        t = dict(zend[3])[m - 3]; new = (eng.cfg(new[0][0], new[0][1] + (t,), new[0][2]), tuple((p, dl + 1) for p, dl in new[1]))
+    return tot, new[0], new[1], pieces
+def dominator(term, table, eng):
+    """index of an anchor (kappa*, a*, po*) of `table` with po* a subsequence of po and kappa* + d3(a*, a) <= kappa"""
+    kap, a, po = term[:3]
+    for i, (k2, a2, po2) in enumerate(table):
+        if subseq(po2, po) and eng.total(a2) == eng.total(a):
+            d = eng.cost(a2, (), a)
+            if le(k2 + d, kap): return i, d
+    return None
+def check_level(m, prev, cur, eng, n, two_mu, collect=None):
+    """all checks of one level.  cur = {'F','SI','SII', 'beta', 'obj'}.  Returns (number of terms, list of failures)."""
+    st = Step(m, eng, n, two_mu); T, req, det = st.run(prev); bad = []; cnt = 0; phi = cls(m)
+    for nm in ('F', 'SI', 'SII'):
+        for cond, lst in T[nm].items():
+            if cond not in cur[nm]: bad.append((nm, cond, 'condition missing')); continue
+            seen = {}
+            for t in lst:
+                kk = (t[0], t[1], t[2])
+                if kk in seen: seen[kk][1] += 1; continue
+                dm = dominator(t, cur[nm][cond], eng); seen[kk] = [dm, 1, t[3]]; cnt += 1
+                if dm is None: bad.append((nm, cond, t[:3]))
+            if collect is not None: collect[(nm, cond)] = seen
+    # beta_m <= 1 + A_tau for every tau (bound (beta A) of Section 4.5)  and  beta_m <= beta_{m-1} + 2*2^mu
+    beta = cur['beta']; choice = {}
+    for tau, A, Bv in req:
+        okA = all(le(beta, 1 + v) for v, _ in A); okB = all(le(beta, 1 + v) for v, _ in Bv)
+        choice[tau] = ('A' if okA else '') + ('B' if okB else '')
+        if not okA: bad.append(('beta', tau))            # the text uses bound (A) only; (B) is computed for the record
+    if not le(beta, det): bad.append(('beta', 'Det'))
+    # obj_m <= kappa + cost(a, po, T_1) for every anchor of F_m[(1,1)]
+    hi = max(m - 3, 0); cond = tuple((m - i, 1) for i in range(m, hi, -1) if cls(i) == phi)
+    objv = [kap + eng.cost(a, po, st.tower(phi, 1)) for kap, a, po in cur['F'][cond]]
+    if not all(le(cur['obj'], v) for v in objv): bad.append(('obj',))
+    if collect is not None: collect['beta'] = (req, det, choice); collect['obj'] = objv
+    return cnt, bad
+
+# ------------------------------------------------------------------ tables from anchors.json
+def fr(x): return Fr(x)
+def load(path=None):
+    return json.load(open(path or os.path.join(HERE, 'anchors.json')))
+def cond_key(c): return tuple(tuple(x) for x in c)
+def int_table(L, eng):
+    """integer table of one level: configurations are digit strings, smallest disc first"""
+    out = {'beta': L['beta'], 'obj': L.get('obj')}
+    for nm in ('F', 'SI', 'SII'):
+        out[nm] = {}
+        for cond, kap, a, po in L[nm]:
+            digs = tuple(int(ch) for ch in a)
+            out[nm].setdefault(cond_key(cond), []).append((kap, eng.cfg(0, digs, 0), tuple(tuple(e) for e in po)))
+    return out
+def height_off(nm, lvl):
+    """Lemma E4: the anchors of F, SI (resp. SII) at level lvl are configurations of floor(lvl/2) + off discs"""
+    if nm in ('F', 'SI'): return -2 if lvl % 2 == 0 else -1
+    return -1
+def sym_table(R, lvl_parity, eng, shift):
+    """closed-form table of a residue, as data for a level of parity lvl_parity; forms rewritten with k' = k - shift"""
+    out = {'beta': shifted([fr(x) for x in R['beta']], shift), 'obj': shifted([fr(x) for x in R['obj']], shift)}
+    for nm in ('F', 'SI', 'SII'):
+        out[nm] = {}
+        for cond, coef, top, base, po in R[nm]:
+            th = height_off(nm, lvl_parity) - len(top) - shift      # height = k' + off = k - shift + off
+            out[nm].setdefault(cond_key(cond), []).append((shifted([fr(x) for x in coef], shift), eng.cfg(base, tuple(top), th), tuple(tuple(e) for e in po)))
+    return out
+def cand(M):
+    """the candidate values b_m, c_m, d_m of the paper (Proposition 1 there; proof.md Section 1)"""
+    h = lambda k: 2 ** k - 1; b = [0, 1]; c = [0, 1]; d = [0, 1]
+    for n in range(2, M + 1):
+        if n % 2 == 0: b.append(c[n - 1] + h((n - 1) // 2) + 1); c.append(b[n - 1] + h((n - 1) // 2) + 1); d.append(b[n - 2] + 3 * h((n - 2) // 2) + 2)
+        else: b.append(d[n - 1] + h((n - 1) // 2) + 1); c.append(b[n - 2] + 2 * h((n - 1) // 2) + h((n - 2) // 2) + 2); d.append(b[n - 1] + h((n - 1) // 2) + 1)
+    return b, c, d
+def sym_setup(r):
+    """representative level of residue r, heights (as offsets from k) and 2^mu (Lemma E4)"""
+    m = 30 + r if r else 36
+    n = (-2, -2) if m % 2 == 0 else (-2, -1)             # (even discs, odd discs) <= m-4 : k-2, k-2  /  k-2, k-1
+    two_mu = Form(Fr(1, 2)) if m % 2 == 0 else Form(1)   # 2^mu = 2^(n_phi + 1)
+    return m, n, two_mu, (1 if m % 2 == 0 else 0)
+def case_key(nm, cond, kap, a, po):
+    return (nm, cond, kap.key() if isinstance(kap, Form) else kap, a, po)
+
+def main():
+    t00 = time.time(); J = load(); ok = True; M0 = J['M0']; K0 = J['K0']; quick = '--quick' in sys.argv
+    def rep(name, good, msg):
+        nonlocal ok; ok = ok and good; print(f"{name}: {msg}: {'OK' if good else 'FAILED'}", flush=True)
+    # ---- T: Lemma E2
+    Eng.N0 = J['N0']; Eng.RMAX = J['RMAX']; N0 = Eng.N0
+    ie = Eng(False); se = Eng(True); Form.K0 = N0 + 1; good = True; cntT = 0
+    keys = [(a, (), b) for a in range(3) for b in range(3) if a != b]
+    for a in (0, 2):
+        for r in range(1, Eng.RMAX + 1):
+            pegs = tuple(a if i % 2 == 0 else 2 - a for i in range(r)); keys.append((a, pegs, pegs[-1]))
+    for a, pegs, b in keys:
+        ev = tuple((p, 0) for p in pegs); want = Form(1, 0, len(pegs) - 1)
+        basev = ie.cost(ie.cfg(a, (), N0), ev, ie.cfg(b, (), N0))
+        stepv = se.cost(se.cfg(a, (), 0), ev, se.cfg(b, (), 0), force=True)        # n = k >= N0 + 1, towers of n - 1 by the formula
+        good = good and basev == want.at(N0) and stepv == want; cntT += 1
+    rep('T', good, f"Lemma E2, {cntT} tower costs 2^n + r - 1 (r <= {Eng.RMAX} events): base n = {N0} and induction step n >= {N0+1}")
+    # ---- H: Lemma E4 (heights and 2^mu) against direct counting
+    good = True
+    for m in range(8, 60):
+        k = m // 2; lo = m - 4; phi = cls(m); c = 1 - phi
+        n = (-2, -2) if m % 2 == 0 else (-2, -1)
+        good = good and nd(0, lo) == k + n[0] and nd(1, lo) == k + n[1] and nd(phi, m - 1) == nd(phi, lo) + 1
+        good = good and nd(phi, m - 3) == k + height_off('F', m) and nd(c, m - 3) == k + height_off('SII', m)
+        good = good and nd(c, lo) == (m - 1) // 2 + height_off('F', m - 1) and nd(phi, lo) == (m - 1) // 2 + height_off('SII', m - 1)
+    rep('H', good, "Lemma E4, heights of the anchor configurations and 2^mu = 2^(n_phi+1), levels 8..59 by counting")
+    # ---- I: integer levels
+    b, c, d = cand(140); levels = J['levels']; good = True; tot = 0; t0 = time.time(); needB = []
+    prev = {'F': {(): [(0, ie.cfg(0, (), 0), ())]}, 'SI': {(): [(0, ie.cfg(0, (), 0), ())]}, 'SII': {(): [(0, ie.cfg(0, (), 0), ())]}, 'beta': 0}
+    assert levels[0]['beta'] == 0
+    for m in range(1, M0 + 1):
+        cur = int_table(levels[m], ie); lo = max(m - 4, 0)
+        coll = {}; cnt, bad = check_level(m, prev, cur, ie, (nd(0, lo), nd(1, lo)), 2 ** nd(cls(m), m - 1), coll); tot += cnt
+        if any('A' not in v for v in coll['beta'][2].values()): needB.append(m)
+        g = not bad and cur['beta'] == b[m] and cur['obj'] == (c[m] if m % 2 else d[m]); good = good and g
+        if not g: print("   level", m, "fails:", bad[:5], cur['beta'], b[m], cur['obj'])
+        prev = cur
+    rep('I', good, f"levels 1..{M0}: {tot} distinct terms, each dominated by an anchor of the table of its level; beta_m = b_m, obj_m = c_m/d_m [{time.time()-t0:.0f}s]")
+    print(f"   (beta uses bound (A) alone at every level; levels where it would fail and gen.py's bound (B) would be needed: {needB})")
+    # ---- J: junction
+    Form.K0 = K0; res = J['residues']; good = True
+    symM0 = sym_table(res[M0 % 6], M0, se, 0)
+    for nm in ('F', 'SI', 'SII'):
+        A = {(cd, kap, a, po) for cd, l in prev[nm].items() for kap, a, po in l}
+        Bs = set()
+        for cd, l in symM0[nm].items():
+            for kap, a, po in l:
+                base, top, th = a; Bs.add((cd, kap.at(M0 // 2), ie.cfg(0, (base,) * (M0 // 2 + th) + top, 0), po))
+        good = good and A == Bs
+    good = good and symM0['beta'].at(M0 // 2) == prev['beta'] and symM0['obj'].at(M0 // 2) == prev['obj'] and M0 // 2 >= K0
+    rep('J', good, f"the integer table of level {M0} equals the closed-form table of residue {M0 % 6} at k = {M0//2}")
+    # ---- S and D: symbolic step for each residue; listed cases
+    allcases = J.get('cases'); goodD = True; ncase = 0; goodS = True; listed = 0; used_shapes = {}; goodBeta = True; nbeta = 0; goodA = True; natt = 0; minth = 0; dcalls = 0; rmax = 0
+    for r in range(6):
+        t0 = time.time(); m, n, two_mu, sh = sym_setup(r); se = Eng(True)
+        prevS = sym_table(res[(r - 1) % 6], m - 1, se, sh); curS = sym_table(res[r], m, se, 0); coll = {}
+        cnt, bad = check_level(m, prevS, curS, se, n, two_mu, coll); ncase += cnt
+        g = not bad; goodS = goodS and g
+        print(f"   S: residue {r}: {cnt} distinct terms, all dominated for every k >= {K0}; beta_m <= 1 + (beta A) for every tau; obj: {g} [{time.time()-t0:.0f}s]", flush=True)
+        if bad: print("      undominated:", bad[:5])
+        used_shapes.update(se.shape); minth = min(minth, se.minth); dcalls += se.dcalls; rmax = max(rmax, se.rmax)
+        if allcases is not None:
+            mine = set()
+            for kk, seen in coll.items():
+                if kk in ('beta', 'obj'): continue
+                for (kap, a, po) in seen: mine.add(case_key(kk[0], kk[1], kap, a, po))
+            theirs = set()
+            for nm, cond, coef, top, base, th, po, by, dcoef in allcases[r]:
+                cond = cond_key(cond); kap = Form(*[fr(x) for x in coef]); a = se.cfg(base, tuple(top), th); po = tuple(tuple(e) for e in po)
+                theirs.add(case_key(nm, cond, kap, a, po)); listed += 1
+                k2, a2, po2 = curS[nm][cond][by]; dform = Form(*[fr(x) for x in dcoef])
+                # the displayed inequality:  kappa* + d3(a*, a) <= kappa  for all k >= K0, po* a subsequence of po
+                g = subseq(po2, po) and se.cost(a2, (), a) == dform and le(k2 + dform, kap)
+                goodD = goodD and g
+            if mine != theirs: goodD = False; print(f"      residue {r}: listed cases differ from the enumeration: {len(mine - theirs)} missing, {len(theirs - mine)} extra")
+            # beta and obj: the displayed inequalities of Section 9
+            BC = J['beta_cases'][r]; req, det, choice = coll['beta']; beta = curS['beta']
+            mineA = {(tau, i1, i2, Form.of(v).key()) for tau, A, _ in req for v, (i1, i2) in A}
+            theirA = {(cond_key(tau), i1, i2, Form(*[fr(x) for x in cf]).key()) for tau, i1, i2, cf in BC['A']}
+            g = mineA == theirA and all(le(beta, 1 + Form(*[fr(x) for x in cf])) for _, _, _, cf in BC['A'])
+            g = g and Form(*[fr(x) for x in BC['det']]) == det and le(beta, det)
+            g = g and [Form(*[fr(x) for x in cf]).key() for cf in BC['obj']] == [Form.of(v).key() for v in coll['obj']] and all(le(curS['obj'], v) for v in coll['obj'])
+            g = g and any(Form.of(v) == curS['obj'] for v in coll['obj'])
+            goodBeta = goodBeta and g; nbeta += len(BC['A']) + 1 + len(BC['obj'])
+            # attained: one itinerary per anchor, re-derived directly from its token chains (Section 7)
+            st = Step(m, se, n, two_mu); hit = set()
+            for nm, cond, idx, tag, prior, w, itin, zend in J['attained'][r]:
+                cond = cond_key(cond); kap, a, po, _ = derive(st, prevS, tag, prior, tup(w), tup(itin) if itin else (), tup(zend), cond)
+                k2, a2, po2 = curS[nm][cond][idx]
+                g = Form.of(kap) == k2 and a == a2 and norm(po) == po2; goodA = goodA and g; hit.add((nm, cond, idx))
+            goodA = goodA and hit == {(nm, cond, i) for nm in ('F', 'SI', 'SII') for cond, l in curS[nm].items() for i in range(len(l))}; natt += len(hit)
+    rep('S', goodS, f"symbolic step, 6 residues, {ncase} distinct terms in all, every one dominated for all k >= {K0}")
+    print(f"   (smallest tower evaluated by Lemma E2 in S: k{minth} discs; longest event sequence between towers: {rmax}; costs with an event of delta > 0 evaluated: {dcalls} in S, {ie.dcalls} in I)")
+    if allcases is not None: rep('D', goodD, f"{listed} listed cases of anchors.json: each displayed inequality holds for all k >= {K0}, and the list is exactly the enumeration")
+    else: print("D: anchors.json has no case list (skipped)")
+    if allcases is not None:
+        rep('A', goodA, f"{natt} anchors (all anchors of the 6 closed-form tables): each is attained, with equality, by its listed itinerary")
+        rep('B', goodBeta, f"{nbeta} displayed inequalities for beta_m (bound (A) for every tau, and Det) and obj_m, 6 residues")
+        se = Eng(True); good = True; lst = set()
+        for x, ev, y, cf in J['shape_costs']:
+            key = (tup(x), tup(ev), tup(y)); lst.add(key)
+            good = good and se.cost(se.cfg(*key[0]), key[1], se.cfg(*key[2])) == Form(*[fr(v) for v in cf])
+        good = good and set(used_shapes) <= lst
+        rep('C', good, f"{len(lst)} three-peg costs of non-tower shapes (Table 3): each re-derived by Lemma E1 from Lemma E2; every cost used in S is listed")
+    # ---- R: recursions of the candidates
+    good = True; F6 = lambda r, key: [fr(x) for x in res[r % 6][key]]
+    for r in range(6):
+        sh = 1 if r % 2 == 0 else 0
+        be = Form(*F6(r, 'beta')); ob = Form(*F6(r, 'obj')); ob1 = shifted(F6(r - 1, 'obj'), sh); be2 = shifted(F6(r - 2, 'beta'), 1)
+        good = good and be == ob1 + Form(Fr(1, 2 ** sh)) and ob == be2 + (Form(Fr(5, 2), 0, -1) if r % 2 else Form(Fr(3, 2), 0, -1))
+    for m in range(2, 141):                                # the same recursions for the candidates themselves
+        k = m // 2
+        good = good and b[m] == (c[m - 1] if m % 2 == 0 else d[m - 1]) + 2 ** ((m - 1) // 2)
+        if m % 2: good = good and c[m] == b[m - 2] + 5 * 2 ** (k - 1) - 1 if k >= 1 else good
+        else: good = good and d[m] == b[m - 2] + 3 * 2 ** (k - 1) - 1
+    for m in (M0, M0 + 1, M0 + 2, M0 + 3, M0 + 4, M0 + 5):
+        good = good and Form(*F6(m, 'beta')).at(m // 2) == b[m] and Form(*F6(m, 'obj')).at(m // 2) == (c[m] if m % 2 else d[m])
+    rep('R', good, f"closed forms of beta, obj: recursions of b, c (odd), d (even) as identities; equal to b_m, c_m/d_m at m = {M0}..{M0+5}")
+    # ---- X: numbers for m <= 140
+    good = True; gl = {}
+    p = os.path.join(HERE, '..', 'gate3', 'out_gen_140.txt')
+    if os.path.exists(p):
+        for line in open(p):
+            if line.startswith('m='):
+                f = line.split(); mm = int(line[2:].split()[0]); be = int([x for x in f if x.startswith('beta=')][0][5:]); ob = int([x for x in f if x.startswith('_m>=') or '_m>=' in x][0].split('>=')[1])
+                gl[mm] = (be, ob)
+    if '--gen' in sys.argv:
+        sys.path.insert(0, os.path.join(HERE, '..', 'gate3')); import gen
+        for mm, lv in enumerate(gen.run(140)):
+            if mm: good = good and gl.get(mm, (lv[3], lv[4])) == (lv[3], lv[4]); gl[mm] = (lv[3], lv[4])
+    for m in range(1, 141):
+        mine = (levels[m]['beta'], levels[m]['obj']) if m <= M0 else (Form(*F6(m, 'beta')).at(m // 2), Form(*F6(m, 'obj')).at(m // 2))
+        good = good and mine == (b[m], c[m] if m % 2 else d[m]) and (m not in gl or gl[m] == mine)
+    rep('X', good and len(gl) == 140, f"lower bounds of the tables for m = 1..140 equal b_m, c_m/d_m and the {len(gl)} values of gen.py ({'live run and ' if '--gen' in sys.argv else ''}gate3/out_gen_140.txt)")
+    print(f"EXTRACTION CHECK: {'ALL OK' if ok else 'FAILED'}   [{time.time()-t00:.0f}s]")
+    return 0 if ok else 1
+if __name__ == "__main__":
+    sys.exit(main())

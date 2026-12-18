@@ -1,0 +1,65 @@
+n=10 (d): obj_n = 85, true optimum = 85
+   n once; n-1 alpha[0,2]           bound 85  true 85  bound<=true: True  bound>opt: X
+   n once; n-1 beta[0,1,2]          bound 115  true 118  bound<=true: True  bound>opt: True
+   n once; n-1 delta[0,2,1]         bound 125  true 132  bound<=true: True  bound>opt: True
+   n once; n-1 gamma[0,1]           bound 101  true 104  bound<=true: True  bound>opt: True
+   n twice                          bound 119  true 119  bound<=true: True  bound>opt: True
+n=10 (b): beta_n = 81, true optimum = 81
+   n once, z=1, n-1 once, n-2 alpha[0,2]    bound 81  true 81  bound<=true: True  bound>opt: X
+   n once, z=1, n-1 once, n-2 beta[0,1,2]   bound 95  true 96  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 once, n-2 delta[0,2,1]  bound 101  true 104  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 once, n-2 gamma[0,1]    bound 84  true 87  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 twice                   bound 101  true 101  bound<=true: True  bound>opt: True
+   n once, z=2                              bound 101  true 101  bound<=true: True  bound>opt: True
+   n twice                                  bound 88  true 88  bound<=true: True  bound>opt: True
+   [2s]
+n=11 (c): obj_n = 135, true optimum = 135
+   n once; n-1 alpha[0,2]           bound 135  true 135  bound<=true: True  bound>opt: X
+   n once; n-1 beta[0,1,2]          bound 164  true 165  bound<=true: True  bound>opt: True
+   n once; n-1 delta[0,2,1]         bound 175  true 182  bound<=true: True  bound>opt: True
+   n once; n-1 gamma[0,1]           bound 141  true 148  bound<=true: True  bound>opt: True
+   n twice                          bound 176  true 176  bound<=true: True  bound>opt: True
+n=11 (b): beta_n = 117, true optimum = 117
+   n once, z=1, n-1 once, n-2 alpha[0,2]    bound 117  true 117  bound<=true: True  bound>opt: X
+   n once, z=1, n-1 once, n-2 beta[0,1,2]   bound 147  true 149  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 once, n-2 delta[0,2,1]  bound 157  true 164  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 once, n-2 gamma[0,1]    bound 133  true 136  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 twice                   bound 151  true 151  bound<=true: True  bound>opt: True
+   n once, z=2                              bound 151  true 151  bound<=true: True  bound>opt: True
+   n twice                                  bound 145  true 145  bound<=true: True  bound>opt: True
+   [5s]
+n=12 (d): obj_n = 176, true optimum = 176
+   n once; n-1 alpha[0,2]           bound 176  true 176  bound<=true: True  bound>opt: X
+   n once; n-1 beta[0,1,2]          bound 236  true 243  bound<=true: True  bound>opt: True
+   n once; n-1 delta[0,2,1]         bound 253  true 271  bound<=true: True  bound>opt: True
+   n once; n-1 gamma[0,1]           bound 207  true 214  bound<=true: True  bound>opt: True
+   n twice                          bound 244  true 244  bound<=true: True  bound>opt: True
+n=12 (b): beta_n = 167, true optimum = 167
+   n once, z=1, n-1 once, n-2 alpha[0,2]    bound 167  true 167  bound<=true: True  bound>opt: X
+   n once, z=1, n-1 once, n-2 beta[0,1,2]   bound 196  true 197  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 once, n-2 delta[0,2,1]  bound 207  true 214  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 once, n-2 gamma[0,1]    bound 173  true 180  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 twice                   bound 208  true 208  bound<=true: True  bound>opt: True
+   n once, z=2                              bound 208  true 208  bound<=true: True  bound>opt: True
+   n twice                                  bound 181  true 181  bound<=true: True  bound>opt: True
+   [13s]
+n=13 (c): obj_n = 276, true optimum = 276
+   n once; n-1 alpha[0,2]           bound 276  true 276  bound<=true: True  bound>opt: X
+   n once; n-1 beta[0,1,2]          bound 334  true 336  bound<=true: True  bound>opt: True
+   n once; n-1 delta[0,2,1]         bound 356  true 371  bound<=true: True  bound>opt: True
+   n once; n-1 gamma[0,1]           bound 288  true 303  bound<=true: True  bound>opt: True
+   n twice                          bound 358  true 358  bound<=true: True  bound>opt: True
+n=13 (b): beta_n = 240, true optimum = 240
+   n once, z=1, n-1 once, n-2 alpha[0,2]    bound 240  true 240  bound<=true: True  bound>opt: X
+   n once, z=1, n-1 once, n-2 beta[0,1,2]   bound 300  true 306  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 once, n-2 delta[0,2,1]  bound 317  true 335  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 once, n-2 gamma[0,1]    bound 271  true 278  bound<=true: True  bound>opt: True
+   n once, z=1, n-1 twice                   bound 308  true 308  bound<=true: True  bound>opt: True
+   n once, z=2                              bound 308  true 308  bound<=true: True  bound>opt: True
+   n twice                                  bound 295  true 295  bound<=true: True  bound>opt: True
+   [41s]
+BRANCH BFS: ALL OK
+
+real	1m0.300s
+user	0m59.720s
+sys	0m0.576s

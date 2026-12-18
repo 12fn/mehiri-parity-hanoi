@@ -1,0 +1,17 @@
+m=1 ABCD(BFS)==abcd; beta=1 B=1 obj=1 true=1 | F:2 states, tight 2; SI:2 states, tight 2; SII:1 states, tight 1
+m=2 ABCD(BFS)==abcd; beta=2 B=2 obj=2 true=2 | F:2 states, tight 2; SI:2 states, tight 2; SII:2 states, tight 2
+m=3 ABCD(BFS)==abcd; beta=4 B=4 obj=5 true=5 | F:4 states, tight 4; SI:4 states, tight 4; SII:2 states, tight 2
+m=4 ABCD(BFS)==abcd; beta=7 B=7 obj=7 true=7 | F:4 states, tight 4; SI:4 states, tight 4; SII:4 states, tight 4
+m=5 ABCD(BFS)==abcd; beta=11 B=11 obj=13 true=13 | F:8 states, tight 8; SI:8 states, tight 8; SII:4 states, tight 4
+m=6 ABCD(BFS)==abcd; beta=17 B=17 obj=18 true=18 | F:8 states, tight 6; SI:8 states, tight 8; SII:8 states, tight 8
+m=7 ABCD(BFS)==abcd; beta=26 B=26 obj=30 true=30 | F:16 states, tight 10; SI:16 states, tight 15; SII:8 states, tight 6
+m=8 ABCD(BFS)==abcd; beta=38 B=38 obj=40 true=40 | F:16 states, tight 8; SI:16 states, tight 12; SII:16 states, tight 7
+m=9 ABCD(BFS)==abcd; beta=56 B=56 obj=65 true=65 | F:32 states, tight 9; SI:32 states, tight 15; SII:16 states, tight 8
+m=10 ABCD(BFS)==abcd; beta=81 B=81 obj=85 true=85 | F:32 states, tight 10; SI:32 states, tight 16; SII:32 states, tight 10
+m=11 ABCD(BFS)==abcd; beta=117 B=117 obj=135 true=135 | F:64 states, tight 12; SI:64 states, tight 20; SII:32 states, tight 10
+m=12 ABCD(BFS)==abcd; beta=167 B=167 obj=176 true=176 | F:64 states, tight 12; SI:64 states, tight 19; SII:64 states, tight 10
+m=13 ABCD(BFS)==abcd; beta=240 B=240 obj=276 true=276 | F:128 states, tight 12; SI:128 states, tight 21; SII:64 states, tight 12
+m=14 ABCD(BFS)==abcd; beta=340 B=340 obj=358 true=358 | F:128 states, tight 14; SI:128 states, tight 23; SII:128 states, tight 14
+m=15 ABCD(BFS)==abcd; beta=486 B=486 obj=559 true=559 | F:256 states, tight 16; SI:256 states, tight 27; SII:128 states, tight 14
+m=16 ABCD(BFS)==abcd; beta=687 B=687 obj=723 true=723 | F:256 states, tight 16; SI:256 states, tight 27; SII:256 states, tight 14
+NO VIOLATION up to 16

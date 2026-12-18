@@ -1,0 +1,58 @@
+A: facts (T), (H), (Par) of the three-peg tower transfer, heights 1..12: OK
+B: legal shuffles, n = 4..22: disc n moves at the canonical position only, for (b) n >= 6 and (c)/(d) n >= 4; (b) n = 4, 5 not rigid: OK
+   n= 4 (b):   3+3 moves, disc n after j=[2, 3] moves of the other class (canonical: [3]), 2 legal shuffles
+   n= 4 (d):   3+2 moves, disc n after j=[1] moves of the other class (canonical: [1]), 1 legal shuffles
+   n= 5 (b):   6+3 moves, disc n after j=[2, 3] moves of the other class (canonical: [3]), 3 legal shuffles
+   n= 5 (c):   7+2 moves, disc n after j=[1] moves of the other class (canonical: [1]), 2 legal shuffles
+   n= 6 (b):   6+7 moves, disc n after j=[7] moves of the other class (canonical: [7]), 2 legal shuffles
+   n= 6 (d):   7+4 moves, disc n after j=[1] moves of the other class (canonical: [1]), 3 legal shuffles
+   n= 7 (b):   12+7 moves, disc n after j=[7] moves of the other class (canonical: [7]), 3 legal shuffles
+   n= 7 (c):   15+4 moves, disc n after j=[1] moves of the other class (canonical: [1]), 2 legal shuffles
+   n= 8 (b):   12+15 moves, disc n after j=[15] moves of the other class (canonical: [15]), 2 legal shuffles
+   n= 8 (d):   15+8 moves, disc n after j=[1] moves of the other class (canonical: [1]), 3 legal shuffles
+   n= 9 (b):   24+15 moves, disc n after j=[15] moves of the other class (canonical: [15]), 3 legal shuffles
+   n= 9 (c):   31+8 moves, disc n after j=[1] moves of the other class (canonical: [1]), 2 legal shuffles
+   n=10 (b):   24+31 moves, disc n after j=[31] moves of the other class (canonical: [31]), 2 legal shuffles
+   n=10 (d):   31+16 moves, disc n after j=[1] moves of the other class (canonical: [1]), 3 legal shuffles
+   n=11 (b):   48+31 moves, disc n after j=[31] moves of the other class (canonical: [31]), 3 legal shuffles
+   n=11 (c):   63+16 moves, disc n after j=[1] moves of the other class (canonical: [1]), 2 legal shuffles
+   n=12 (b):   48+63 moves, disc n after j=[63] moves of the other class (canonical: [63]), 2 legal shuffles
+   n=12 (d):   63+32 moves, disc n after j=[1] moves of the other class (canonical: [1]), 3 legal shuffles
+   n=13 (b):   96+63 moves, disc n after j=[63] moves of the other class (canonical: [63]), 3 legal shuffles
+   n=13 (c):   127+32 moves, disc n after j=[1] moves of the other class (canonical: [1]), 2 legal shuffles
+   n=14 (b):   96+127 moves, disc n after j=[127] moves of the other class (canonical: [127]), 2 legal shuffles
+   n=14 (d):   127+64 moves, disc n after j=[1] moves of the other class (canonical: [1]), 3 legal shuffles
+   n=15 (b):   192+127 moves, disc n after j=[127] moves of the other class (canonical: [127]), 3 legal shuffles
+   n=15 (c):   255+64 moves, disc n after j=[1] moves of the other class (canonical: [1]), 2 legal shuffles
+   n=16 (b):   192+255 moves, disc n after j=[255] moves of the other class (canonical: [255]), 2 legal shuffles
+   n=16 (d):   255+128 moves, disc n after j=[1] moves of the other class (canonical: [1]), 3 legal shuffles
+   n=17 (b):   384+255 moves, disc n after j=[255] moves of the other class (canonical: [255]), 3 legal shuffles
+   n=17 (c):   511+128 moves, disc n after j=[1] moves of the other class (canonical: [1]), 2 legal shuffles
+   n=18 (b):   384+511 moves, disc n after j=[511] moves of the other class (canonical: [511]), 2 legal shuffles
+   n=18 (d):   511+256 moves, disc n after j=[1] moves of the other class (canonical: [1]), 3 legal shuffles
+   n=19 (b):   768+511 moves, disc n after j=[511] moves of the other class (canonical: [511]), 3 legal shuffles
+   n=19 (c):   1023+256 moves, disc n after j=[1] moves of the other class (canonical: [1]), 2 legal shuffles
+   n=20 (b):   768+1023 moves, disc n after j=[1023] moves of the other class (canonical: [1023]), 2 legal shuffles
+   n=20 (d):   1023+512 moves, disc n after j=[1] moves of the other class (canonical: [1]), 3 legal shuffles
+   n=21 (b):   1536+1023 moves, disc n after j=[1023] moves of the other class (canonical: [1023]), 3 legal shuffles
+   n=21 (c):   2047+512 moves, disc n after j=[1] moves of the other class (canonical: [1]), 2 legal shuffles
+   n=22 (b):   1536+2047 moves, disc n after j=[2047] moves of the other class (canonical: [2047]), 2 legal shuffles
+   n=22 (d):   2047+1024 moves, disc n after j=[1] moves of the other class (canonical: [1]), 3 legal shuffles
+C: breadth-first search of H_n, n = 4..11: d(X, target) = L; for n >= 6 every shortest path passes through X and the crossing is canonical: OK
+   n= 4 (b): optimum 7, d(X,target) = 6 = L: True; shortest paths 3, through X 2; optimal crossings 2, canonical only: False
+   n= 4 (d): optimum 7, d(X,target) = 5 = L: True; shortest paths 1, through X 1; optimal crossings 1, canonical only: True
+   n= 5 (b): optimum 11, d(X,target) = 9 = L: True; shortest paths 3, through X 3; optimal crossings 2, canonical only: False
+   n= 5 (c): optimum 13, d(X,target) = 9 = L: True; shortest paths 2, through X 2; optimal crossings 1, canonical only: True
+   n= 6 (b): optimum 17, d(X,target) = 13 = L: True; shortest paths 2, through X 2; optimal crossings 1, canonical only: True
+   n= 6 (d): optimum 18, d(X,target) = 11 = L: True; shortest paths 9, through X 9; optimal crossings 1, canonical only: True
+   n= 7 (b): optimum 26, d(X,target) = 19 = L: True; shortest paths 9, through X 9; optimal crossings 1, canonical only: True
+   n= 7 (c): optimum 30, d(X,target) = 19 = L: True; shortest paths 6, through X 6; optimal crossings 1, canonical only: True
+   n= 8 (b): optimum 38, d(X,target) = 27 = L: True; shortest paths 6, through X 6; optimal crossings 1, canonical only: True
+   n= 8 (d): optimum 40, d(X,target) = 23 = L: True; shortest paths 6, through X 6; optimal crossings 1, canonical only: True
+   n= 9 (b): optimum 56, d(X,target) = 39 = L: True; shortest paths 6, through X 6; optimal crossings 1, canonical only: True
+   n= 9 (c): optimum 65, d(X,target) = 39 = L: True; shortest paths 18, through X 18; optimal crossings 1, canonical only: True
+   n=10 (b): optimum 81, d(X,target) = 55 = L: True; shortest paths 18, through X 18; optimal crossings 1, canonical only: True
+   n=10 (d): optimum 85, d(X,target) = 47 = L: True; shortest paths 18, through X 18; optimal crossings 1, canonical only: True
+   n=11 (b): optimum 117, d(X,target) = 79 = L: True; shortest paths 18, through X 18; optimal crossings 1, canonical only: True
+   n=11 (c): optimum 135, d(X,target) = 79 = L: True; shortest paths 12, through X 12; optimal crossings 1, canonical only: True
+CHECK RIGIDITY: ALL OK   [8s]

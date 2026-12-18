@@ -1,0 +1,60 @@
+fit: my anchor tables periodic mod 6 on 20..140 and fitted exactly: True; constants per residue [18, 23, 18, 23, 18, 23]
+S: m=36 (residue 0): symbolic step of my closed forms -> my closed forms: True (18 constants)
+S: m=37 (residue 1): symbolic step of my closed forms -> my closed forms: True (23 constants)
+S: m=38 (residue 2): symbolic step of my closed forms -> my closed forms: True (18 constants)
+S: m=39 (residue 3): symbolic step of my closed forms -> my closed forms: True (23 constants)
+S: m=40 (residue 4): symbolic step of my closed forms -> my closed forms: True (18 constants)
+S: m=41 (residue 5): symbolic step of my closed forms -> my closed forms: True (23 constants)
+S: m=90 (residue 0): symbolic step of my closed forms -> my closed forms: True (18 constants)
+S: m=91 (residue 1): symbolic step of my closed forms -> my closed forms: True (23 constants)
+S: m=92 (residue 2): symbolic step of my closed forms -> my closed forms: True (18 constants)
+S: m=93 (residue 3): symbolic step of my closed forms -> my closed forms: True (23 constants)
+S: m=94 (residue 4): symbolic step of my closed forms -> my closed forms: True (18 constants)
+S: m=95 (residue 5): symbolic step of my closed forms -> my closed forms: True (23 constants)
+S: m=1002 (residue 0): symbolic step of my closed forms -> my closed forms: True (18 constants)
+S: m=1003 (residue 1): symbolic step of my closed forms -> my closed forms: True (23 constants)
+S: m=1004 (residue 2): symbolic step of my closed forms -> my closed forms: True (18 constants)
+S: m=1005 (residue 3): symbolic step of my closed forms -> my closed forms: True (23 constants)
+S: m=1006 (residue 4): symbolic step of my closed forms -> my closed forms: True (18 constants)
+S: m=1007 (residue 5): symbolic step of my closed forms -> my closed forms: True (23 constants)
+X: 186 numeric checks of symbolic costs: 0 mismatches
+T: 22 tower forms proved (base n=6, step n>=7): True
+     cost(T0, pegs [], T1) = 1 2^n + -1
+     cost(T0, pegs [], T2) = 1 2^n + -1
+     cost(T0, pegs [0], T0) = 1 2^n + 0
+     cost(T0, pegs [0, 2], T2) = 1 2^n + 1
+     cost(T0, pegs [0, 2, 0], T0) = 1 2^n + 2
+     cost(T0, pegs [0, 2, 0, 2], T2) = 1 2^n + 3
+     cost(T0, pegs [0, 2, 0, 2, 0], T0) = 1 2^n + 4
+     cost(T0, pegs [0, 2, 0, 2, 0, 2], T2) = 1 2^n + 5
+     cost(T0, pegs [0, 2, 0, 2, 0, 2, 0], T0) = 1 2^n + 6
+     cost(T0, pegs [0, 2, 0, 2, 0, 2, 0, 2], T2) = 1 2^n + 7
+     cost(T1, pegs [], T0) = 1 2^n + -1
+     cost(T1, pegs [], T2) = 1 2^n + -1
+     cost(T2, pegs [], T0) = 1 2^n + -1
+     cost(T2, pegs [], T1) = 1 2^n + -1
+     cost(T2, pegs [2], T2) = 1 2^n + 0
+     cost(T2, pegs [2, 0], T0) = 1 2^n + 1
+     cost(T2, pegs [2, 0, 2], T2) = 1 2^n + 2
+     cost(T2, pegs [2, 0, 2, 0], T0) = 1 2^n + 3
+     cost(T2, pegs [2, 0, 2, 0, 2], T2) = 1 2^n + 4
+     cost(T2, pegs [2, 0, 2, 0, 2, 0], T0) = 1 2^n + 5
+     cost(T2, pegs [2, 0, 2, 0, 2, 0, 2], T2) = 1 2^n + 6
+     cost(T2, pegs [2, 0, 2, 0, 2, 0, 2, 0], T0) = 1 2^n + 7
+B: level 28 integer run == closed forms: True
+B: level 29 integer run == closed forms: True
+B: level 30 integer run == closed forms: True
+B: level 31 integer run == closed forms: True
+B: level 32 integer run == closed forms: True
+B: level 33 integer run == closed forms: True
+B: level 34 integer run == closed forms: True
+B: level 35 integer run == closed forms: True
+B: level 36 integer run == closed forms: True
+R: beta/obj forms satisfy the candidate recursions and match at m=28..40: True
+   r=0 beta=(19/7)2^k+(-2/3)k+(-19/7) obj=(20/7)2^k+(-2/3)k+(-20/7)
+   r=1 beta=(27/7)2^k+(-2/3)k+(-20/7) obj=(31/7)2^k+(-2/3)k+(-24/7)
+   r=2 beta=(19/7)2^k+(-2/3)k+(-58/21) obj=(20/7)2^k+(-2/3)k+(-64/21)
+   r=3 beta=(27/7)2^k+(-2/3)k+(-64/21) obj=(31/7)2^k+(-2/3)k+(-67/21)
+   r=4 beta=(19/7)2^k+(-2/3)k+(-53/21) obj=(20/7)2^k+(-2/3)k+(-65/21)
+   r=5 beta=(27/7)2^k+(-2/3)k+(-65/21) obj=(31/7)2^k+(-2/3)k+(-71/21)
+MY CERTIFICATE OK

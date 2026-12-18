@@ -1,0 +1,20 @@
+T: Lemma E2, 22 tower costs 2^n + r - 1 (r <= 8 events): base n = 6 and induction step n >= 7: OK
+H: Lemma E4, heights of the anchor configurations and 2^mu = 2^(n_phi+1), levels 8..59 by counting: OK
+I: levels 1..30: 79873 distinct terms, each dominated by an anchor of the table of its level; beta_m = b_m, obj_m = c_m/d_m [16s]: OK
+   (beta uses bound (A) alone at every level; levels where it would fail and gen.py's bound (B) would be needed: [])
+J: the integer table of level 30 equals the closed-form table of residue 0 at k = 15: OK
+   S: residue 0: 4100 distinct terms, all dominated for every k >= 15; beta_m <= 1 + (beta A) for every tau; obj: True [4s]
+   S: residue 1: 2769 distinct terms, all dominated for every k >= 15; beta_m <= 1 + (beta A) for every tau; obj: True [3s]
+   S: residue 2: 4100 distinct terms, all dominated for every k >= 15; beta_m <= 1 + (beta A) for every tau; obj: True [4s]
+   S: residue 3: 2769 distinct terms, all dominated for every k >= 15; beta_m <= 1 + (beta A) for every tau; obj: True [4s]
+   S: residue 4: 4100 distinct terms, all dominated for every k >= 15; beta_m <= 1 + (beta A) for every tau; obj: True [5s]
+   S: residue 5: 2769 distinct terms, all dominated for every k >= 15; beta_m <= 1 + (beta A) for every tau; obj: True [3s]
+S: symbolic step, 6 residues, 20607 distinct terms in all, every one dominated for all k >= 15: OK
+   (smallest tower evaluated by Lemma E2 in S: k-3 discs; longest event sequence between towers: 8; costs with an event of delta > 0 evaluated: 0 in S, 0 in I)
+D: 20607 listed cases of anchors.json: each displayed inequality holds for all k >= 15, and the list is exactly the enumeration: OK
+A: 123 anchors (all anchors of the 6 closed-form tables): each is attained, with equality, by its listed itinerary: OK
+B: 126 displayed inequalities for beta_m (bound (A) for every tau, and Det) and obj_m, 6 residues: OK
+C: 29 three-peg costs of non-tower shapes (Table 3): each re-derived by Lemma E1 from Lemma E2; every cost used in S is listed: OK
+R: closed forms of beta, obj: recursions of b, c (odd), d (even) as identities; equal to b_m, c_m/d_m at m = 30..35: OK
+X: lower bounds of the tables for m = 1..140 equal b_m, c_m/d_m and the 140 values of gen.py (live run and gate3/out_gen_140.txt): OK
+EXTRACTION CHECK: ALL OK   [105s]

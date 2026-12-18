@@ -1,0 +1,6 @@
+MUT 2 ('F', ((0, 2), (2, 2)), ((), 1), ())
+S: residue 0: step from the closed forms of residue 5: 19 constants, identical to the closed forms: True
+S: residue 1: step from the closed forms of residue 0: 26 constants, identical to the closed forms: True
+S: residue 2: step from the closed forms of residue 1: 19 constants, identical to the closed forms: False
+    DIFF ('F', ((0, 2), (2, 2)), ((), 1), ()) (24/7)*2^k+(-2/3)*k+(-67/21) (26388279066631/7696581394432)*2^k+(-2/3)*k+(-67/21)
+EXCEPTION Incomparable (-1/1099511627776)*2^k+(0)*k+(5)
