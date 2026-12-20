@@ -168,6 +168,10 @@ tectonic paper/paper.tex
 
 ## Prior work and credit
 
+**Prior-work audit (audited 19 December 2026).**
+
+[Mehiri’s v1](https://arxiv.org/abs/2510.22361) (October 2025) asserted the [single largest-disc move](https://arxiv.org/pdf/2510.22361v1#page=6) within a false uniqueness claim and [optimality of the four recurrences](https://arxiv.org/pdf/2510.22361v1#page=4) without proving the intermediate positions necessary. [Version 2](https://arxiv.org/pdf/2510.22361v2#page=9) reopened both as Conjectures 1 and 2. [Remark 1 in v1](https://arxiv.org/pdf/2510.22361v1#page=10) left the Frame–Stewart comparison (3) open. [Table 2 and (63) in v2](https://arxiv.org/pdf/2510.22361v2#page=19) already give both exceptions to 4, with ν_d = 1 instead of the predicted 3 at n = 2 and 4. Our contribution is to prove 1–3, identify the contradiction in 4 and prove the corrected recurrence for all n.
+
 The puzzle, the four algorithms, the candidate sequences a_n, b_n, c_n, d_n and Conjectures 1-4 are due to
 E.-M. Mehiri (reference above); his exhaustive counts for small n (Table 2 there) were the starting point for Conjecture 4.
 The four-peg optimum h^4_n is the Frame-Stewart number, whose optimality for the classical four-peg puzzle (the Reve's
