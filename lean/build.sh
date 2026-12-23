@@ -5,7 +5,10 @@ cd "$(dirname "$0")"
 mkdir -p olean/Mehiri
 for f in Seqs ThmE AnchorArith Puzzle ThreePeg Defs Parity Upper Anchor AnchorStep Main ThmI; do
   echo "== $f"
-  ./lc.sh Mehiri/$f.lean --olean 2>&1 | grep -E "error|sorry" || true
+  rm -f "olean/Mehiri/$f.olean"
+  if ! out=$(./lc.sh "Mehiri/$f.lean" --olean 2>&1); then printf '%s\n' "$out"; echo "FAILED: $f"; exit 1; fi
+  if printf '%s\n' "$out" | grep -E "error|sorry"; then echo "FAILED: $f"; exit 1; fi
 done
 echo "== Axioms"
 ./lc.sh Mehiri/Axioms.lean
+echo "ALL FILES BUILT"
